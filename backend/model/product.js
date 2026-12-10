@@ -1,5 +1,4 @@
 import { Schema, model } from "mongoose";
-import upload from "../middlewares/uploadMiddlewear.js";
 
 const productSchema = new Schema({
   name: {

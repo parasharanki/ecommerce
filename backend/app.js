@@ -1,22 +1,33 @@
 import cookieParser from "cookie-parser";
 import express from "express";
-import productRouter from "./routes/product.js";
-import "dotenv/config";
 import cors from "cors";
-import connectToDB from "./config/db.js"
+import authRouter from "./routes/auth.js";
+import productRouter from "./routes/product.js";
+import connectToDB from "./config/db.js";
+import "dotenv/config";
+import cartRouter from "./routes/cart.js";
 
-// const cors = require('cors');
 
 const app = express();
 const PORT = process.env.PORT;
 
-await connectToDB()
+const corsOrigin = {
+  origin: "http://localhost:5173",
+  credentials: true,
+};
 
-app.use(cors());
+app.use(cors(corsOrigin));
 app.use(express.json());
 app.use(cookieParser());
 
+// Serve uploaded images: http://localhost:PORT/uploads/<filename>
+app.use("/uploads", express.static("uploads"));
 
+await connectToDB();
+
+//API
+app.use("/api/auth", authRouter);
 app.use("/api/product", productRouter);
+app.use("/api/cart",cartRouter)
 
-app.listen(PORT, () => console.log("server started at " + PORT));
+app.listen(PORT, () => console.log("Server started at " + PORT));
