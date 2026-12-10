@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import instance from "../api/axios";
+import instance from "../axios";
 import { useNavigate } from "react-router-dom";
 
 function Homepage() {
@@ -27,7 +27,23 @@ console.log("Status:", response.status);
       console.log(error);    console.log("API Error:", error.response?.data || error.message);
     }
   }
+async function addToCart(productId) {
+    try {
+      const response = await instance.post("/cart/addtocart", {
+        productId,
+        quantity: 1
+      });
 
+      console.log("Cart Response:", response.data);
+
+      alert("Product added to cart successfully!");
+
+      navigate("/cart");
+
+    } catch (error) {
+      console.log("Cart API Error:", error.response?.data || error.message);
+    }
+  }
   useEffect(() => {
     getProducts();
   }, []);
@@ -58,9 +74,15 @@ Add Products
                 <img width="400" height="200" src={`${import.meta.env.VITE_BACKEND_URL}/uploads/${item.image}`} alt={item.name}
                  />  
     
-       
+     <p>
+      <button onClick={() => addToCart(item._id)}>
+Add To Cart
+</button>
+      
+      </p>  
 
         </div>
+        
       ))} 
 
      

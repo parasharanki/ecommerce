@@ -1,5 +1,5 @@
 import { useState } from "react";
-import instance from "../api/axios";
+import instance from "../axios";
 import toast from "react-hot-toast";
 
 function AddProduct() {

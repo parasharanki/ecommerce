@@ -1,23 +1,51 @@
-import React from 'react'
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import First from "./pages/First";
+import Homepage from "./pages/Homepage";
+import LoginAdmin from "./pages/LoginAdmin";
+import ProtectedRoute from "./components/ProtectedRoute";
+import ProductInfo from "./pages/ProductInfo";
+import AddProduct from "./admin/AddProduct";
+import Register from "./pages/Register";
+import Cartpage from "./pages/Cartpage";
 
-import Homepage from './pages/Homepage';
-import { BrowserRouter,Link,Routes,Route } from 'react-router-dom';
-import AddProduct from './pages/AddProduct'
+const routes = createBrowserRouter([
+  {
+    path: "/",
+    element: <First />,
+    children: [
+      {
+        index: true,
+        element: <Homepage />,
+      },
+      {
+        path: "/login",
+        element: <LoginAdmin />,
+      },
+      {
+            path: "/product/:id",
+            element: <ProductInfo />,
+          },
+           {
+            path: "/register",
+            element: <Register />,
+          },
+          
+      {
+        element: <ProtectedRoute role="admin" />,
+        children: [
+          {
+            path: "/admin/product/add",
+            element: <AddProduct />,
+          },
+         
+        ]
+      },
+    ],
+  },
+]);
 
-export default function App() {
-
-  return (
-    <div>
-
-     <Routes>
-    <Route path="/" element={<Homepage />} />
-        <Route path="/add-products-page" element={<AddProduct />} />
-     </Routes>
-   
-      
-  
-  
-      
-    </div>
-  )
+function App() {
+  return <RouterProvider router={routes} />;
 }
+
+export default App;

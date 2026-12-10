@@ -1,79 +1,77 @@
-import React, { useState } from 'react'
-import instance from "../api/axios";
+import { useState } from "react";
+import { useLocation, useNavigate,Link } from "react-router-dom";
+import instance from "../axios";
+
 function LoginAdmin() {
-    
-const [data,setData] =useState({
-     email: "",
-    password: "",
-});
+  const [data, setData] = useState({ email: "", password: "" });
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+  const location = useLocation();
 
 
- function handleChange(e) {
-    const { name, value } = e.target;
-    setData({ ...data, [name]: value });
+  function handleChange(e) {
+    setData({ ...data, [e.target.name]: e.target.value });
   }
 
- async function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-
+    setError("");
     try {
-      const formData = new FormData();
-      Object.entries(data).forEach(([key, value]) => {
-        formData.append(key, value);
-      });
-     
-
-      const response = await instance.post("/login", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
-
-      console.log("is user logged in:", response.data);
-     
-      setData({
-         email: "",
-    password: "",
-        
-      });
-
-      
-    } catch (error) {
-      console.log("Error:", error.response?.data || error.message);
+      const res = await instance.post("/auth/login", data);
+      const fallback =
+        res.data.user.role === "admin" ? "/admin/product/add" : "/";
+      navigate(location.state?.from || fallback, { replace: true });
+    } catch (err) {
+      setError(err.response?.data?.message || err.message);
     }
   }
 
-
   return (
-    <div>
-        <form onSubmit={handleSubmit} >
-            <div>
-          <label>Login Email</label>
+    <div className="centered h-80">
+      
+      <form class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4" onSubmit={handleSubmit} >
+        <h2>Login Form</h2>
+        {error && <p role="alert">{error}</p>}
+        <div className="form-group ">
+          <label  class="block text-gray-700 text-sm font-bold mb-2" htmlFor="email">Email</label>
           <input
+          class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
             type="email"
             name="email"
-            placeholder="Enter login id"
+            id="email"
             value={data.email}
             onChange={handleChange}
-            className="w-full border p-2 rounded"
+            required
           />
         </div>
-<div>
-          <label>Password</label>
+        <div class="pb-4" className="form-group">
+          <label class="block text-gray-700 text-sm font-bold mb-2" htmlFor="password">Password</label>
           <input
+          class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
             type="password"
             name="password"
-            placeholder="password"
+            id="password"
             value={data.password}
             onChange={handleChange}
-            className="w-full border p-2 rounded"
+            required
           />
         </div>
-        
-        </form>
-      
+        <div class="flex gap-4 items-center justify-between">
+           <button 
+         class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+        type="submit">Login</button>
+       {/* <div   onClick={() => navigate('/register')} >
+        Register
+       </div> */}
+        <nav>
+      <Link to="/register">Register</Link>
+     
+    </nav>
+        </div>
+       
+      </form>
     </div>
-  )
+  );
 }
 
-export default LoginAdmin
+export default LoginAdmin;
