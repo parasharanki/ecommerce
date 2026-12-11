@@ -47,7 +47,7 @@ export const getCart = async (req,res) =>{
 
         const cart = await Cart.findOne({ userId })
             .populate("products.productId");
-console.log(userId)
+
         if (!cart) {
             return res.status(404).json({
                 success: false,
@@ -68,3 +68,36 @@ console.log(userId)
         });
     }
 }
+export const deleteCartItem = async (req, res) => {
+  try {
+    const { productId } = req.body;
+    const userId = req.user.id;
+
+    const cart = await Cart.findOne({ userId });
+
+    if (!cart) {
+      return res.status(404).json({
+        success: false,
+        message: "Cart not found"
+      });
+    }
+console.log(productId)
+    cart.products = cart.products.filter(
+      item => item.productId.toString() !== productId
+    );
+
+    await cart.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Product removed successfully",
+      cart
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};

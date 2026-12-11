@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+
 import instance from "../axios";
 
 function Cartpage() {
@@ -17,6 +18,20 @@ function Cartpage() {
     }
   }
 
+  async function deleteCartItem(productId) {
+  try {
+    const response = await instance.delete("/cart/deletecartitem", {
+      data: { productId }
+    });
+
+    console.log(response.data);
+
+    getCart();
+
+  } catch (error) {
+    console.log(error.response?.data || error.message);
+  }
+}
   useEffect(() => {
     getCart();
   }, []);
@@ -30,8 +45,16 @@ function Cartpage() {
           <p>Quantity: {item.quantity}</p>
           <img width="400" height="200" src={`${import.meta.env.VITE_BACKEND_URL}/uploads/${item.productId.image  }`} alt={item.name}
                  /> 
+                 <p>
+                   <button onClick={() => deleteCartItem(item.productId._id)}>
+        Remove Product
+      </button>
+                 </p>
+                
         </div>
+        
       ))}
+      
     </div>
   );
 }
