@@ -30,6 +30,7 @@ console.log("Status:", response.status);
 async function addToCart(productId) {
     try {
       const response = await instance.post("/cart/addtocart", {
+      
         productId,
         quantity: 1
       });
@@ -51,9 +52,6 @@ async function addToCart(productId) {
   return (
     <>
 
-<button onClick={()=> navigate("/add-products-page")}>
-Add Products
-</button>
 
       <h2>All Products</h2>
 

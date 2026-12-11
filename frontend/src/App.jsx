@@ -29,7 +29,10 @@ const routes = createBrowserRouter([
             path: "/register",
             element: <Register />,
           },
-          
+           {
+            path: "/addproduct",
+            element: <AddProduct />,
+          },
       {
         element: <ProtectedRoute role="admin" />,
         children: [
