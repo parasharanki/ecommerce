@@ -33,6 +33,10 @@ const routes = createBrowserRouter([
             path: "/addproduct",
             element: <AddProduct />,
           },
+            {
+            path: "/cart",
+            element: <Cartpage />,
+          },
       {
         element: <ProtectedRoute role="admin" />,
         children: [

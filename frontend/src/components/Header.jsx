@@ -18,6 +18,7 @@ function Header() {
          <li>
           <Link to="/addproduct">AddProduct</Link>
         </li>
+         
       </ul>
     </header>
   );

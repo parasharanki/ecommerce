@@ -1,44 +1,70 @@
 import Cart from "../model/cart.js";
 
-export async function addtocart(req, res) {
-  try {
-    const userId = req.user.id;
-    const { productId, quantity} = req.body;
+export const addToCart = async (req, res) => {
+    try {
+        const userId = req.user.id;
+        const { productId } = req.body;
 
-    // Check if the same product exists for this user
-    const existingProduct = await Cart.findOne({
-      userId,
-      productId
-    });
+        let cart = await Cart.findOne({ userId });
 
-    // if (existingProduct) {
-    //   existingProduct.quantity += Number(quantity);
+        if (!cart) {
+            cart = new Cart({
+                userId,
+                products: [{ productId, quantity: 1 }]
+            });
+        } else {
+            const existingProduct = cart.products.find(
+                item => item.productId.toString() === productId
+            );
 
-    //   await existingProduct.save();
+            if (existingProduct) {
+                existingProduct.quantity += 1;
+            } else {
+                cart.products.push({
+                    productId,
+                    quantity: 1
+                });
+            }
+        }
 
-    //   return res.status(200).json({
-    //     message: "Product quantity increased",
-    //     updatedCart: existingProduct
-    //   });
-    // }
+        await cart.save();
 
-    // Add new product if it doesn't exist
-    const newProducttocart = new Cart({
-      userId,
-      productId,
-      quantity
-    });
+        res.status(200).json({
+            success: true,
+            cart
+        });
 
-    await newProducttocart.save();
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+export const getCart = async (req,res) =>{
+      try {
+        const userId = req.user.id;
 
-    return res.status(201).json({
-      message: "Product Added to the cart",
-      newCart: newProducttocart
-    });
+        const cart = await Cart.findOne({ userId })
+            .populate("products.productId");
+console.log(userId)
+        if (!cart) {
+            return res.status(404).json({
+                success: false,
+                message: "Cart is empty"
+            });
+        }
 
-  } catch (error) {
-    return res.status(500).json({
-      message: error.message
-    });
-  }
+        res.status(200).json({
+            success: true,
+            message: "Cart fetched successfully",
+            cart
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
 }

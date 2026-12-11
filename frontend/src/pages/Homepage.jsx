@@ -39,7 +39,7 @@ async function addToCart(productId) {
 
       alert("Product added to cart successfully!");
 
-      navigate("/cart");
+      // navigate("/cart");
 
     } catch (error) {
       console.log("Cart API Error:", error.response?.data || error.message);
