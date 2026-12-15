@@ -23,21 +23,21 @@ const routes = createBrowserRouter([
         element: <LoginAdmin />,
       },
       {
-            path: "/product/:id",
-            element: <ProductInfo />,
-          },
-           {
-            path: "/register",
-            element: <Register />,
-          },
-           {
-            path: "/addproduct",
-            element: <AddProduct />,
-          },
-            {
-            path: "/cart",
-            element: <Cartpage />,
-          },
+        path: "/product/:id",
+        element: <ProductInfo />,
+      },
+      {
+        path: "/register",
+        element: <Register />,
+      },
+      {
+        path: "/addproduct",
+        element: <AddProduct />,
+      },
+      {
+        path: "/cart",
+        element: <Cartpage />,
+      },
       {
         element: <ProtectedRoute role="admin" />,
         children: [
@@ -45,25 +45,18 @@ const routes = createBrowserRouter([
             path: "/admin/product/add",
             element: <AddProduct />,
           },
-         
-        ]
+        ],
       },
     ],
   },
 ]);
 
 function App() {
- 
- return (
+  return (
     <Auth>
       <RouterProvider router={routes} />
     </Auth>
   );
-
-  
-  
-      
-
 }
 
 export default App;

@@ -7,7 +7,6 @@ import connectToDB from "./config/db.js";
 import "dotenv/config";
 import cartRouter from "./routes/cart.js";
 
-
 const app = express();
 const PORT = process.env.PORT;
 
@@ -28,6 +27,6 @@ await connectToDB();
 //API
 app.use("/api/auth", authRouter);
 app.use("/api/product", productRouter);
-app.use("/api/cart",cartRouter)
+app.use("/api/cart", cartRouter);
 
 app.listen(PORT, () => console.log("Server started at " + PORT));

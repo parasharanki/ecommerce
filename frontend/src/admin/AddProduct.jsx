@@ -1,9 +1,9 @@
 import { useState } from "react";
 import instance from "../axios";
-import toast from "react-hot-toast";
+
 
 function AddProduct() {
-const [message, setMessage] = useState("");
+  const [message, setMessage] = useState("");
   const [data, setData] = useState({
     name: "",
     slug: "",
@@ -42,10 +42,10 @@ const [message, setMessage] = useState("");
       });
 
       console.log("Product added:", response.data);
-     if (response.status === 201) {
+      if (response.status === 201) {
         setMessage(response.data?.message || "Product added successfully!");
         console.log("Product added:", response.data);
-     }
+      }
       setData({
         name: "",
         slug: "",
@@ -55,15 +55,12 @@ const [message, setMessage] = useState("");
         description: "",
         image: "",
       });
-
-      
     } catch (error) {
       console.log("Error:", error.response?.data || error.message);
     }
   }
 
   return (
-    
     <div className="max-w-xl mx-auto p-6 bg-white shadow rounded-lg">
       <h2 className="text-2xl font-bold mb-6">Add New Product</h2>
 
@@ -155,10 +152,8 @@ const [message, setMessage] = useState("");
         >
           Add Product
         </button>
-      
-    
       </form>
-         {message && (
+      {message && (
         <p style={{ color: "green", fontWeight: "bold", marginBottom: "10px" }}>
           {message}
         </p>

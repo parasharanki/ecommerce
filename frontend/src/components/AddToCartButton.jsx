@@ -3,16 +3,14 @@ import { useAuth } from "../contexts/Auth";
 import instance from "../axios";
 
 function AddToCartButton({ id }) {
-  const {isLoggedIn} = useAuth();
+  const { isLoggedIn } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
   async function addToCart(productId) {
     try {
       if (!isLoggedIn) {
-       
-          navigate("/login?next=" + location.pathname);
-        
+        navigate("/login?next=" + location.pathname);
       } else {
         const response = await instance.post("/cart/addtocart", {
           productId,
@@ -22,8 +20,6 @@ function AddToCartButton({ id }) {
         console.log("Cart Response:", response.data);
 
         alert("Product added to cart successfully!");
-
-    
       }
     } catch (error) {
       console.log("Cart API Error:", error.response?.data || error.message);
@@ -33,8 +29,11 @@ function AddToCartButton({ id }) {
     <div>
       <p>
         <button
-        class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
-        onClick={() => addToCart(id)}>Add To Cart</button>
+          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
+          onClick={() => addToCart(id)}
+        >
+          Add To Cart
+        </button>
       </p>
     </div>
   );

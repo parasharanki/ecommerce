@@ -5,7 +5,7 @@ import Footer from "../components/Footer";
 function First() {
   return (
     <>
-      <Header />
+      <Header  />
       <main className="main">
         <Outlet />
       </main>

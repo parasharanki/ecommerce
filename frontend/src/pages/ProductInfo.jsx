@@ -40,7 +40,7 @@ function ProductInfo() {
           <p>
             <b>Category:</b> {selectedProduct.category}
           </p>
-         <AddToCartButton id={selectedProduct._id}/>
+          <AddToCartButton id={selectedProduct._id} />
         </div>
       ) : (
         <p>Loading product...</p>

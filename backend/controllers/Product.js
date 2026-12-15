@@ -40,16 +40,16 @@ export async function fetchProduct(req, res) {
   try {
     const { id } = req.params; // Get ID from URL
     if (!id) {
-      return res.status(400).json({ message: 'Product ID is required' });
+      return res.status(400).json({ message: "Product ID is required" });
     }
 
     const selectedProduct = await Product.findById(id); // Pass the ID
-    
-   console.log(selectedProduct.id)
+
+    console.log(selectedProduct.id);
 
     return res.json(selectedProduct);
   } catch (error) {
-    console.error('Error fetching product:', error);
-    return res.status(500).json({ message: 'Internal server error' });
+    console.error("Error fetching product:", error);
+    return res.status(500).json({ message: "Internal server error" });
   }
-}   
+}
