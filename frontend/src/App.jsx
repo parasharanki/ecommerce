@@ -7,6 +7,7 @@ import ProductInfo from "./pages/ProductInfo";
 import AddProduct from "./admin/AddProduct";
 import Register from "./pages/Register";
 import Cartpage from "./pages/Cartpage";
+import Auth from "./contexts/Auth";
 
 const routes = createBrowserRouter([
   {
@@ -52,7 +53,17 @@ const routes = createBrowserRouter([
 ]);
 
 function App() {
-  return <RouterProvider router={routes} />;
+ 
+ return (
+    <Auth>
+      <RouterProvider router={routes} />
+    </Auth>
+  );
+
+  
+  
+      
+
 }
 
 export default App;

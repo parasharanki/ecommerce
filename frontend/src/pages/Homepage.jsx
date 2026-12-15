@@ -1,65 +1,41 @@
-
 import { useEffect, useState } from "react";
 import instance from "../axios";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+
+import AddToCartButton from "../components/AddToCartButton";
 
 function Homepage() {
-  const navigate = useNavigate();
+
   const [product, setProduct] = useState([]);
 
   async function getProducts() {
-   
-    
     try {
-
       const response = await instance.get("/product/all");
 
-      
-
-    console.log("Products:", response.data);
-    console.log("Image:", response.data.image);
-console.log("Status:", response.status);
-      setProduct(response.data
-
-      );
-
+      setProduct(response.data);
     } catch (error) {
-      console.log(error);    console.log("API Error:", error.response?.data || error.message);
+      console.log(error);
+      console.log("API Error:", error.response?.data || error.message);
     }
   }
-async function addToCart(productId) {
-    try {
-      const response = await instance.post("/cart/addtocart", {
-      
-        productId,
-        quantity: 1
-      });
 
-      console.log("Cart Response:", response.data);
-
-      alert("Product added to cart successfully!");
-
-      // navigate("/cart");
-
-    } catch (error) {
-      console.log("Cart API Error:", error.response?.data || error.message);
-    }
-  }
   useEffect(() => {
     getProducts();
   }, []);
 
   return (
     <>
-
-
       <h2>All Products</h2>
+<div class="grid grid-cols-2 gap-6">
 
    {product.map((item) => (
-
-        <div key={item._id}>
-
-          <h3>{item.name}</h3>
+      
+           <div   key={item._id}>
+          <div className="flex">
+          <div>
+             <h3>
+            <Link to={`/product/${item._id}`}>{item.name}</Link>
+          </h3>
 
           <p>{item.category}</p>
 
@@ -68,23 +44,29 @@ async function addToCart(productId) {
           <p>Discounted Price: {item.discountedPrice}</p>
 
           <p>{item.description}</p>
+          </div>
+         <div>
+           <Link to={`/product/${item._id}`}>
+            <img
+              width="400"
+              height="200"
+              src={`${import.meta.env.VITE_BACKEND_URL}/uploads/${item.image}`}
+              alt={item.name}
+            />
+          </Link>
+         </div>
+         </div>
+<div className="p-2 flex justify-center items-center ">
 
-                <img width="400" height="200" src={`${import.meta.env.VITE_BACKEND_URL}/uploads/${item.image}`} alt={item.name}
-                 />  
-    
-     <p>
-      <button onClick={() => addToCart(item._id)}>
-Add To Cart
-</button>
-      
-      </p>  
-
+   <AddToCartButton class="item center" id={item._id} />
+</div>
+         
         </div>
         
-      ))} 
-
+       
+      ))}
+</div>
      
-
     </>
   );
 }
