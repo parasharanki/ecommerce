@@ -5,6 +5,7 @@ import {
   me,
   register,
   userprofile,
+  changePassword,
 } from "../controllers/Auth.js";
 import { verifyToken } from "../middlewares/auth.js";
 import upload from "../middlewares/uploadMiddlewear.js";
@@ -21,5 +22,5 @@ authRouter.put(
   upload.single("image"),
   userprofile,
 );
-
+authRouter.patch("/changepassword", verifyToken, changePassword);
 export default authRouter;

@@ -10,6 +10,7 @@ const authSchema = new Schema({
     trim: true,
   },
   password: { type: String, required: true },
+  // newpassword: { type: String ,required:true},
   role: { type: String, enum: ["user", "admin"], default: "user" },
   description: { type: String },
   address: {
