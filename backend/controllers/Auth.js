@@ -7,7 +7,6 @@ import {
 } from "../utils/generateToken.js";
 
 function publicUser(user) {
-  
   return { id: user._id, name: user.name, email: user.email, role: user.role };
 }
 
@@ -72,32 +71,50 @@ export async function userprofile(req, res) {
   try {
     const { name, email, description, address } = req.body;
 
-    if (!name || !email) {
+    if (name !== undefined && !String(name).trim()) {
       return res.status(400).json({
-        message: "Name and email are required",
+        message: "Name cannot be empty",
+      });
+    }
+
+    if (email !== undefined && !String(email).trim()) {
+      return res.status(400).json({
+        message: "Email cannot be empty",
+      });
+    }
+
+    const updates = {};
+    if (name !== undefined) updates.name = name;
+    if (email !== undefined) updates.email = String(email).trim().toLowerCase();
+    if (description !== undefined) updates.description = description;
+    if (address !== undefined) updates.address = address;
+    if (req.file) updates.image = req.file.filename;
+
+    if (Object.keys(updates).length === 0) {
+      return res.status(400).json({
+        message: "At least one profile field is required",
       });
     }
 
     const user = await Auth.findOneAndUpdate(
-      { _id: req.user._id },
-      {
-        // authId: req.user._id,
-        name,
-        email,
-        description,
-        address,
-        ...(req.file && { image: req.file.filename }),
-      },
-   { returnDocument: "after"},
+      { _id: req.user.id },
+      { $set: updates },
+      { returnDocument: "after", runValidators: true },
     );
-    console.log(req.user.id)
-console.log(await Auth.collection.indexes());
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
     return res.status(200).json({
       message: "Profile saved successfully",
       user,
     });
-
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({ message: "Email already in use" });
+    }
+
     return res.status(500).json({
       message: error.message,
     });
