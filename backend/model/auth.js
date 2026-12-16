@@ -11,6 +11,13 @@ const authSchema = new Schema({
   },
   password: { type: String, required: true },
   role: { type: String, enum: ["user", "admin"], default: "user" },
+  description: { type: String },
+  address: {
+    type: String,
+  },
+  image: {
+    type: String,
+  },
 });
 
 const Auth = model("auth", authSchema);

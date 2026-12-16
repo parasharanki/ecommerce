@@ -13,8 +13,10 @@ export async function addProduct(req, res) {
       discountedPrice,
       description,
       image,
-    });
-    await newProduct.save();
+    },
+
+  );
+  
     return res
       .status(201)
       .json({ message: "Product Added", newProduct: newProduct.slug });
