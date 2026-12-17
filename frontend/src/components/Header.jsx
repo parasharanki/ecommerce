@@ -1,9 +1,15 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/Auth";
 function Header() {
-  const { handleLogout, isLoggedIn, isLoggedInRole ,isloginRoleIsAdmin ,isloginRoleIsUser} = useAuth();
+  const {
+    handleLogout,
+    isLoggedIn,
+    isLoggedInRole,
+    isloginRoleIsAdmin,
+   
+  } = useAuth();
   return (
-    <header className="flex flex-row justify-between gap-6 bg-teal-100 w-full p-4">
+    <header className="flex flex-row items-center justify-between gap-6 bg-teal-100 w-full p-4">
       <h1>
         <Link to="/">Ecommerce</Link>
       </h1>
@@ -15,24 +21,21 @@ function Header() {
           <Link to="/cart">Cart</Link>
         </li>
 
-        {isLoggedIn ? (
-          <li>
+        {/* {isLoggedIn ? (
+
+          isLoggedInRole === "user" ? (
+            <>
+            <li>
             <Link onClick={handleLogout}>Logout</Link>
           </li>
+           <li>
+            <Link onClick={handleLogout}>Logout</Link>
+          </li>
+            </>
          
-        ) : (
+        ) : isLoggedInRole === "admin" ? (
           <li>
             <Link to="/login">Login</Link>
-          </li>
-        )}
-        {isLoggedInRole && (
-          <li>
-            <Link to="/addproduct">AddProduct</Link>
-          </li>
-        )}
-        {isloginRoleIsAdmin && (
-          <li>
-            <Link to="/addproduct">AddProduct</Link>
           </li>
         )}
         {isLoggedInRole && (
@@ -40,6 +43,36 @@ function Header() {
             <Link to="/userprofile">UserProfile</Link>
           </li>
         )}
+        {isloginRoleIsAdmin && (
+          <li>
+            <Link to="/addproduct">AddProduct</Link>
+          </li>
+        )} */}
+        {isLoggedIn ? (
+  isLoggedInRole === "user" ? (
+    <>
+      <li>
+        <button onClick={handleLogout}>Logout</button>
+      </li>
+      <li>
+        <Link to="/userprofile">UserProfile</Link>
+      </li>
+    </>
+  ) : isLoggedInRole === "admin" ? (
+    <>
+      <li>
+        <button onClick={handleLogout}>Logout</button>
+      </li>
+      <li>
+        <Link to="/addproduct">AddProduct</Link>
+      </li>
+    </>
+  ) : null
+) : (
+  <li>
+    <Link to="/login">Login</Link>
+  </li>
+)}
       </ul>
     </header>
   );

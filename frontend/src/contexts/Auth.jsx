@@ -5,47 +5,26 @@ const authContext = createContext();
 
 function Auth({ children }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
- const [isLoggedInRole, setIsLoggedInRole] = useState(false);
-  const [isLoginRoleIsAdmin, setIsloginRoleIsAdmin] = useState(false);
-  const [isLoginRoleIsUser, setIsloginRoleIsUser] = useState(false);
+  const [isLoggedInRole, setIsLoggedInRole] = useState(false);
+
   useEffect(() => {
     checkLoginStatus();
-    checkLoginRole();
+   
   }, []);
 
   async function checkLoginStatus() {
     try {
       const response = await instance.get("/auth/me");
-      if (response.status === 200) setIsLoggedIn(true);
+      if (response.status === 200) {
+        setIsLoggedIn(true);
+        setIsLoggedInRole(response.data.user.role);
+      }
     } catch (error) {
       setIsLoggedIn(false);
+      setIsLoggedInRole(null);
     }
   }
-   async function checkLoginRole() {
-    try {
-      const response = await instance.get("/auth/me");
-      if (response.role === user) setIsLoggedInRole(true) 
-    } catch (error) {
-      setIsLoggedInRole(false);
-     
-    }
-  }
-   async function loginRoleIsAdmin() {
-    try {
-      const response = await instance.get("/auth/me");
-      if (response.role !== user) setIsloginRoleIsAdmin(true);
-    } catch (error) {
-    setIsloginRoleIsAdmin(false);
-    }
-  }
-  //  async function loginRoleIsUser() {
-  //   try {
-  //     const response = await instance.get("/auth/me");
-  //     if (response.role === user) setIsloginRoleIsUser(true);
-  //   } catch (error) {
-  //   setIsloginRoleIsUser(false);
-  //   }
-  // }
+
   async function handleLogout() {
     try {
       await instance.post("/auth/logout", {
@@ -60,7 +39,13 @@ function Auth({ children }) {
 
   return (
     <authContext.Provider
-      value={{ isLoggedIn, checkLoginStatus, handleLogout,checkLoginRole,loginRoleIsAdmin,}}
+      value={{
+        isLoggedIn,
+        isLoggedInRole,
+        checkLoginStatus,
+        handleLogout,
+    
+      }}
     >
       {children}
     </authContext.Provider>

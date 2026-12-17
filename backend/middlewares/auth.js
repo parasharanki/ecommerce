@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import { COOKIE_NAME } from "../utils/generateToken.js";
+import "dotenv/config.js"; // Ensure dotenv is configured
 
 export function verifyToken(req, res, next) {
   const token = req.cookies?.[COOKIE_NAME];

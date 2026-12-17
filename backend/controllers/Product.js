@@ -1,10 +1,35 @@
 import Product from "../model/product.js";
+import path from "path";
+import {v2 as cloudinary} from "cloudinary";
+import dotenv from "dotenv";
+
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+  secure: true,
+});
+console.log(process.env.CLOUDINARY_API_KEY)
 
 export async function addProduct(req, res) {
   try {
     const { name, slug, category, actualPrice, discountedPrice, description } =
       req.body;
     const image = req.file.filename;
+    
+    const publicId  = path.basename(
+      req.file.filename,
+      path.extname(req.file.filename)
+    )
+ 
+    await cloudinary.uploader.upload(req.file.path, {
+      folder: "products",
+      public_id: publicId,
+      resource_type: "image",
+      overwrite: false,
+    });
+
     const newProduct = new Product({
       name,
       slug,
