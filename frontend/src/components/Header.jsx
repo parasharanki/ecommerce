@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/Auth";
 function Header() {
-  const { handleLogout, isLoggedIn, isLoggedInRole ,isloginRoleIsAdmin} = useAuth();
+  const { handleLogout, isLoggedIn, isLoggedInRole ,isloginRoleIsAdmin ,isloginRoleIsUser} = useAuth();
   return (
     <header className="flex flex-row justify-between gap-6 bg-teal-100 w-full p-4">
       <h1>
@@ -19,6 +19,7 @@ function Header() {
           <li>
             <Link onClick={handleLogout}>Logout</Link>
           </li>
+         
         ) : (
           <li>
             <Link to="/login">Login</Link>
@@ -32,6 +33,11 @@ function Header() {
         {isloginRoleIsAdmin && (
           <li>
             <Link to="/addproduct">AddProduct</Link>
+          </li>
+        )}
+        {isLoggedInRole && (
+          <li>
+            <Link to="/userprofile">UserProfile</Link>
           </li>
         )}
       </ul>

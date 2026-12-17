@@ -8,6 +8,7 @@ import AddProduct from "./admin/AddProduct";
 import Register from "./pages/Register";
 import Cartpage from "./pages/Cartpage";
 import Auth from "./contexts/Auth";
+import UserProfile from "./pages/UserProfile";
 
 const routes = createBrowserRouter([
   {
@@ -39,6 +40,11 @@ const routes = createBrowserRouter([
         element: <Cartpage />,
       },
       {
+        path: "/userprofile",
+        element: <UserProfile />,
+      },
+     
+      {
         element: <ProtectedRoute role="admin" />,
         children: [
           {
@@ -47,6 +53,7 @@ const routes = createBrowserRouter([
           },
         ],
       },
+
     ],
   },
 ]);

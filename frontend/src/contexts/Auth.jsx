@@ -7,8 +7,10 @@ function Auth({ children }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
  const [isLoggedInRole, setIsLoggedInRole] = useState(false);
   const [isLoginRoleIsAdmin, setIsloginRoleIsAdmin] = useState(false);
+  const [isLoginRoleIsUser, setIsloginRoleIsUser] = useState(false);
   useEffect(() => {
     checkLoginStatus();
+    checkLoginRole();
   }, []);
 
   async function checkLoginStatus() {
@@ -22,9 +24,10 @@ function Auth({ children }) {
    async function checkLoginRole() {
     try {
       const response = await instance.get("/auth/me");
-      if (response.role === user) setIsLoggedInRole(true);
+      if (response.role === user) setIsLoggedInRole(true) 
     } catch (error) {
       setIsLoggedInRole(false);
+     
     }
   }
    async function loginRoleIsAdmin() {
@@ -35,6 +38,14 @@ function Auth({ children }) {
     setIsloginRoleIsAdmin(false);
     }
   }
+  //  async function loginRoleIsUser() {
+  //   try {
+  //     const response = await instance.get("/auth/me");
+  //     if (response.role === user) setIsloginRoleIsUser(true);
+  //   } catch (error) {
+  //   setIsloginRoleIsUser(false);
+  //   }
+  // }
   async function handleLogout() {
     try {
       await instance.post("/auth/logout", {
@@ -49,7 +60,7 @@ function Auth({ children }) {
 
   return (
     <authContext.Provider
-      value={{ isLoggedIn, checkLoginStatus, handleLogout,checkLoginRole,loginRoleIsAdmin }}
+      value={{ isLoggedIn, checkLoginStatus, handleLogout,checkLoginRole,loginRoleIsAdmin,}}
     >
       {children}
     </authContext.Provider>
