@@ -14,6 +14,7 @@ productRouter.post(
   verifyToken,
   isAdmin,
   upload.single("image"),
+
   addProduct,
 );
 productRouter.get("/all", fetchProducts);

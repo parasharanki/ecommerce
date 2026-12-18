@@ -7,6 +7,7 @@ import connectToDB from "./config/db.js";
 import "dotenv/config";
 import cartRouter from "./routes/cart.js";
 import userRouter from "./routes/user.js";
+import couponRouter from "./routes/coupons.js";
 
 const app = express();
 const PORT = process.env.PORT;
@@ -30,5 +31,6 @@ app.use("/api/auth", authRouter);
 app.use("/api/product", productRouter);
 app.use("/api/cart", cartRouter);
 app.use("/api/user", userRouter);
+app.use("/api/coupon", couponRouter);
 
 app.listen(PORT, () => console.log("Server started at " + PORT));

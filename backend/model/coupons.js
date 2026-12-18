@@ -1,0 +1,10 @@
+import { Schema, model } from "mongoose";
+
+const couponSchema = new Schema({
+  code: { type: String, required: true, unique: true },
+  discount: { type: Number, required: true },
+  startDate: { type: Date, required: true },
+  expirationDate: { type: Date, required: true },
+  isActive: { type: Boolean, default: true },
+});
+export default model("Coupon", couponSchema);

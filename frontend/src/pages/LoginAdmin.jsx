@@ -20,7 +20,7 @@ function LoginAdmin() {
     try {
       const res = await instance.post("/auth/login", data);
       const fallback =
-        res.data.user.role === "admin" ? "/admin/product/add" : "/";
+        res.data.user.role === "admin" ? "/admin/homepage" : "/";
       checkLoginStatus();
       navigate(location.state?.from || fallback, { replace: true });
     } catch (err) {

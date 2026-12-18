@@ -9,6 +9,8 @@ import Register from "./pages/Register";
 import Cartpage from "./pages/Cartpage";
 import Auth from "./contexts/Auth";
 import UserProfile from "./pages/UserProfile";
+import AdminHome from "./admin/AdminHome";
+import Coupon from "./admin/Coupon";
 
 const routes = createBrowserRouter([
   {
@@ -51,7 +53,16 @@ const routes = createBrowserRouter([
             path: "/admin/product/add",
             element: <AddProduct />,
           },
+          {
+            path: "/admin/addCoupan",
+            element: <Coupon />,
+          },
+           {
+            path: "/admin/homepage",
+            element: <AdminHome />,
+          },
         ],
+
       },
 
     ],
