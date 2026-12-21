@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/Auth";
+import { IoLogOutOutline } from "react-icons/io5";
 function Header() {
   const {
     handleLogout,
@@ -52,7 +53,12 @@ function Header() {
   isLoggedInRole === "user" ? (
     <>
       <li>
-        <button onClick={handleLogout}>Logout</button>
+        <div className="flex flex-col items-center gap-2">
+        <button onClick={handleLogout}>Logout
+          
+        </button>
+         <IoLogOutOutline />
+        </div>
       </li>
       <li>
         <Link to="/userprofile">UserProfile</Link>

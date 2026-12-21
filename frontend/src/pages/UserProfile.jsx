@@ -1,5 +1,4 @@
-
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import instance from "../axios";
 
 function UserProfile() {
@@ -19,7 +18,7 @@ function UserProfile() {
 
   async function getUserProfile() {
     try {
-      const response = await instance.put("/auth/me");
+      const response = await instance.get("/auth/me");
 
       setData((prev) => ({
         ...prev,
@@ -31,47 +30,46 @@ function UserProfile() {
     }
   }
   async function updateProfile(e) {
-  e.preventDefault();
+    e.preventDefault();
 
-  try {
-    const formData = new FormData();
+    try {
+      const formData = new FormData();
+      formData.append("name", data.name);
+      formData.append("email", data.email);
+      formData.append("description", data.description);
+      formData.append("address", data.address);
 
-    formData.append("description", data.description);
-    formData.append("address", data.address);
+      if (image) {
+        formData.append("image", image);
+      }
 
-    if (image) {
-      formData.append("image", image);
+      const response = await instance.put("/auth/userprofile", formData);
+
+      // Get updated user from API response
+      const updatedUser = response.data.user;
+
+      // Update form data
+      setData({
+        email: updatedUser.email,
+        name: updatedUser.name,
+        description: updatedUser.description,
+        address: updatedUser.address,
+      });
+      // Update profile image
+      setPreview(
+        updatedUser.image
+          ? `${import.meta.env.VITE_BACKEND_URL}/uploads/${updatedUser.image}`
+          : "",
+      );
+
+      // Clear selected image
+      setImage(null);
+
+      alert("Profile Updated Successfully");
+    } catch (error) {
+      console.log(error.response?.data || error.message);
     }
-
-    const response = await instance.put("/userprofile", formData);
-
-    // Get updated user from API response
-    const updatedUser = response.data.user;
-
-    // Update form data
-    setData({
-      email: updatedUser.email,
-      name: updatedUser.name,
-      description: updatedUser.description,
-      address: updatedUser.address,
-    });
-
-    // Update profile image
-    setPreview(
-      updatedUser.image
-        ? `${import.meta.env.VITE_BACKEND_URL}/uploads/${updatedUser.image}`
-        : ""
-    );
-
-    // Clear selected image
-    setImage(null);
-
-    alert("Profile Updated Successfully");
-
-  } catch (error) {
-    console.log(error.response?.data || error.message);
   }
-}
 
   // Handle input changes
   function handleChange(e) {
@@ -116,7 +114,6 @@ function UserProfile() {
   return (
     <div>
       <form className="space-y-4" onSubmit={updateProfile}>
-
         <div>
           <label>Email</label>
           <input
@@ -179,11 +176,9 @@ function UserProfile() {
         >
           Update Profile
         </button>
-
       </form>
     </div>
   );
 }
 
 export default UserProfile;
-

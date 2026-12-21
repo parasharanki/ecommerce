@@ -35,8 +35,8 @@ function Register() {
         onSubmit={handleSubmit}
       >
         {error && <p role="alert">{error}</p>}
-        <div className="flex flex-col space-y-4 ">
-          <div className="form-group p-2">
+        <div className="flex flex-col space-y-2 ">
+          <div className="form-group py-2">
             <label
               className="block text-gray-700 text-sm font-bold mb-2"
               htmlFor="email"
@@ -53,7 +53,7 @@ function Register() {
               required
             />
           </div>
-          <div className="form-group p-2">
+          <div className="form-group py-2">
             <label
               class="block text-gray-700 text-sm font-bold mb-2"
               htmlFor="email"
@@ -87,7 +87,7 @@ function Register() {
               required
             />
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between  pb-6">
             <button
               className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
               type="submit"
@@ -95,7 +95,7 @@ function Register() {
               Register
             </button>
 
-            {/* <div  onClick={() => navigate('/login')} >Login</div> */}
+           
             <nav>
               <Link to="/login">Login</Link>
             </nav>

@@ -11,6 +11,8 @@ import Auth from "./contexts/Auth";
 import UserProfile from "./pages/UserProfile";
 import AdminHome from "./admin/AdminHome";
 import Coupon from "./admin/Coupon";
+import About from "./pages/About";
+import Cart from "./contexts/Cart";
 
 const routes = createBrowserRouter([
   {
@@ -45,6 +47,10 @@ const routes = createBrowserRouter([
         path: "/userprofile",
         element: <UserProfile />,
       },
+     {
+        path: "/about",
+        element: <About />,
+      },
      
       {
         element: <ProtectedRoute role="admin" />,
@@ -72,7 +78,9 @@ const routes = createBrowserRouter([
 function App() {
   return (
     <Auth>
-      <RouterProvider router={routes} />
+      <Cart>
+        <RouterProvider router={routes} />
+      </Cart>
     </Auth>
   );
 }

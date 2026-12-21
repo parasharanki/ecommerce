@@ -23,7 +23,7 @@ export async function addProduct(req, res) {
       path.extname(req.file.filename)
     )
  
-    await cloudinary.uploader.upload(req.file.path, {
+    const uploadedImage = await cloudinary.uploader.upload(req.file.path, {
       folder: "products",
       public_id: publicId,
       resource_type: "image",
@@ -37,10 +37,11 @@ export async function addProduct(req, res) {
       actualPrice,
       discountedPrice,
       description,
-      image,
+      image: uploadedImage.secure_url,
     },
 
   );
+   await newProduct.save();
   
     return res
       .status(201)

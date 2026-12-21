@@ -1,5 +1,5 @@
 import Router from "express";
-import addCoupons from "../controllers/Coupons.js";
+import {addCoupons} from "../controllers/Coupons.js";
 
 const couponRouter = Router();
 

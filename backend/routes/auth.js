@@ -21,7 +21,7 @@ authRouter.put(
   "/userprofile",
   verifyToken,
   upload.single("image"),
-  userprofile,
+  userprofile
 );
 
 authRouter.patch("/changepassword", verifyToken, changePassword);
