@@ -13,6 +13,10 @@ import AdminHome from "./admin/AdminHome";
 import Coupon from "./admin/Coupon";
 import About from "./pages/About";
 import Cart from "./contexts/Cart";
+import AddCategory from "./admin/AddCategory";
+import CategoryPage from "./admin/CategoryPage";
+import ProductPage from "./admin/ProductPage";
+import CouponPage from "./admin/CouponPage";
 
 const routes = createBrowserRouter([
   {
@@ -47,30 +51,75 @@ const routes = createBrowserRouter([
         path: "/userprofile",
         element: <UserProfile />,
       },
-     {
+      {
         path: "/about",
         element: <About />,
       },
-     
+
       {
         element: <ProtectedRoute role="admin" />,
         children: [
           {
-            path: "/admin/product/add",
-            element: <AddProduct />,
-          },
-          {
-            path: "/admin/addCoupan",
-            element: <Coupon />,
-          },
-           {
-            path: "/admin/homepage",
+            path: "/admin",
             element: <AdminHome />,
           },
+
+          {
+            path: "/admin/product",
+            element: <ProductPage />,
+            children: [
+              {
+                path: "add",
+                element: <AddProduct />,
+              },
+              {
+                path: "delete",
+                element: <AddProduct />,
+              },
+              {
+                path: "update",
+                element: <AddProduct />,
+              },
+            ],
+          },
+         {
+            path: "/admin/coupon",
+            element: <CouponPage />,
+            children: [
+              {
+                path: "add",
+                element: <AddProduct />,
+              },
+              {
+                path: "delete",
+                element: <AddProduct />,
+              },
+              {
+                path: "update",
+                element: <AddProduct />,
+              },
+            ],
+          },
+          {
+            path: "/admin/category",
+            element: <CategoryPage />,
+            children: [
+              {
+                path: "add",
+                element: <AddCategory />,
+              },
+              {
+                path: "delete",
+                element: <AddCategory />,
+              },
+              {
+                path: "update",
+                element: <AddCategory />,
+              },
+            ],
+          },
         ],
-
       },
-
     ],
   },
 ]);

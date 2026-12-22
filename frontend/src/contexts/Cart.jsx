@@ -24,7 +24,7 @@ function Cart({ children}) {
   }, []);
 
   return (
-    <CartContext.Provider value={{ cart }}>
+    <CartContext.Provider value={{ cart, fetchCart }}>
       {children}
     </CartContext.Provider>
   )

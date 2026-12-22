@@ -86,6 +86,9 @@ function Header() {
       <li>
         <Link to="/addproduct">AddProduct</Link>
       </li>
+       <li>
+        <Link to="/admin/addcategory">AddCategory</Link>
+      </li>
     </>
   ) : null
 ) : (

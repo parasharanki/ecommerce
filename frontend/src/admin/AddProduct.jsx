@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import instance from "../axios";
-
 
 function AddProduct() {
   const [message, setMessage] = useState("");
@@ -13,6 +12,31 @@ function AddProduct() {
     description: "",
   });
   const [image, setImage] = useState(null);
+  // for the dropdown population
+
+  const [categories, setCategories] = useState([]);
+  const [selectedValue, setSelectedValue] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const response = await instance.get("/category/getCategory");
+        if (response.data.status === 400) {
+          throw new Error("Failed to fetch data");
+        }
+        const data = await response.data;
+
+        setCategories(response.data);
+        console.log("Category name:", data.name);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCategories();
+  }, []);
 
   function handleImage(e) {
     setImage(e.target.files[0] || null);
@@ -91,14 +115,24 @@ function AddProduct() {
 
         <div>
           <label>Product Category</label>
-          <input
-            type="text"
-            name="category"
-            placeholder="Enter Product Category"
-            value={data.category}
-            onChange={handleChange}
-            className="w-full border p-2 rounded"
-          />
+          <div>
+            <select
+              value={data.category}
+           
+               className="w-full border p-2 rounded"
+               name="category"
+              onChange={handleChange}
+            >
+               
+              <option value="">Select Category</option>
+
+              {categories.map((item) => (
+                <option key={item._id} value={item.name}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div>
