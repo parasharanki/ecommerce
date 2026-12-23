@@ -24,7 +24,7 @@ export async function getCategory(req, res) {
 export async function deleteCategory(req, res) {
   try {
     const { id } = req.body;
-    const category = await model.findByIdAndDelete(id);
+    const category = await model.findByIdAndDelete(id); 
     if (!category) {
       return res.status(404).json({ message: "Category not found" });
     }

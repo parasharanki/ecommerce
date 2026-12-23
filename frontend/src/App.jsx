@@ -88,7 +88,7 @@ const routes = createBrowserRouter([
             children: [
               {
                 path: "add",
-                element: <AddProduct />,
+                element: <Coupon />,
               },
               {
                 path: "delete",
