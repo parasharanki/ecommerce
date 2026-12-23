@@ -11,14 +11,13 @@ function Homepage() {
   async function getProducts() {
     try {
       const response = await instance.get("/product/all");
-
       setProduct(response.data);
     } catch (error) {
       console.log(error);
       console.log("API Error:", error.response?.data || error.message);
     }
   }
-
+console.log(product, "product")
   useEffect(() => {
     getProducts();
   }, []);
