@@ -18,7 +18,7 @@ import CategoryPage from "./admin/CategoryPage";
 import ProductPage from "./admin/ProductPage";
 import CouponPage from "./admin/CouponPage";
 import UpdateCategory from "./admin/UpdateCategory";
-
+  import { ToastContainer } from 'react-toastify';
 const routes = createBrowserRouter([
   {
     path: "/",
@@ -118,11 +118,25 @@ const routes = createBrowserRouter([
 
 function App() {
   return (
+    <>
     <Auth>
       <Cart>
         <RouterProvider router={routes} />
       </Cart>
     </Auth>
+   <ToastContainer
+position="top-right"
+autoClose={5000}
+hideProgressBar={false}
+newestOnTop={false}
+closeOnClick={false}
+rtl={false}
+pauseOnFocusLoss
+draggable
+pauseOnHover
+theme="light"
+/>
+    </>
   );
 }
 

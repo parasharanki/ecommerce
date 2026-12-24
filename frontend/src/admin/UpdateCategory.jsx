@@ -1,25 +1,35 @@
 import { useState, useEffect } from "react";
 import instance from "../axios";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useParams, useNavigate } from "react-router-dom";
+import { toast } from 'react-toastify';
 function UpdateCategory() {
-  const [message, setMessage] = useState("");
   const [data, setData] = useState({
     name: "",
     slug: "",
     description: "",
+    isActive: false,
   });
+  const navigate = useNavigate();
   const { id } = useParams();
   const location = useLocation();
   const category = location.state?.category;
-  console.log(id);       
-console.log(category);  
-console.log(category.name);      
+
 
   function handleChange(e) {
     const { name, value } = e.target;
-    setData({ ...data, [name]: value });
+    setData({ ...data, [name]: value, isActive: name === "isActive" ? e.target.checked : data.isActive });
   }
 
+  useEffect(() => {
+
+    setData({
+      name: category?.name || "",
+      slug: category?.slug || "",
+      description: category?.description || "",
+      isActive: category?.isActive || false,
+
+    });
+  }, [category]);
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -31,14 +41,17 @@ console.log(category.name);
 
       console.log("Category updated:", response.data);
       if (response.status === 200) {
-        setMessage(response.data?.message || "Category updated successfully!");
         console.log("Category updated:", response.data);
+        toast.success(response.data?.message || 'Category updated successfully! ', {
+          position: "top-right",
+          autoClose: 3000,
+          onClose: () => {
+            navigate("/admin/category");
+          }
+        })
+
       }
-      setData({
-        name: category.name || "",
-        slug: category.slug || "",
-        description: category.description || "",
-      });
+
     } catch (error) {
       console.log("Error:", error.response?.data || error.message);
     }
@@ -84,6 +97,16 @@ console.log(category.name);
             rows="4"
           />
         </div>
+        <div>
+          <label> Is Active </label>
+           <input
+              type="checkbox"
+              name="isActive"
+              checked={data.isActive}
+              onChange={handleChange}
+              className="mr-2"
+            />
+        </div>
 
         <button
           type="submit"
@@ -92,11 +115,6 @@ console.log(category.name);
           Update Category
         </button>
       </form>
-      {message && (
-        <p style={{ color: "green", fontWeight: "bold", marginBottom: "10px" }}>
-          {message}
-        </p>
-      )}
     </div>
   );
 }

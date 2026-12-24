@@ -53,8 +53,7 @@ function CategoryPage() {
           Add Category
         </button>
       </div>
-
-      <div>
+{categories.length > 0 ? (<div>
         <div className="w-full overflow-x-auto mt-6">
           <table className="w-full border-collapse border border-gray-300">
             <thead className="bg-gray-100">
@@ -70,6 +69,9 @@ function CategoryPage() {
                 <th className="border border-gray-300 px-4 py-3 text-right">
                   Actions
                 </th>
+                <th className="border border-gray-300 px-4 py-3 text-right">
+                  Status
+                </th>
               </tr>
             </thead>
 
@@ -83,8 +85,15 @@ function CategoryPage() {
                   <td className="border border-gray-300 px-4 py-3">
                     {item.slug}
                   </td>
-
+ <td className="border border-gray-300 px-4 py-3">
+                    {item.isActive ? (
+                      <span className="text-green-600 font-semibold">Active</span>
+                    ) : (
+                      <span className="text-red-600 font-semibold">InActive</span>
+                    )}
+                  </td>
                   <td className="border border-gray-300 px-4 py-3">
+                    
                     <div className="flex justify-end gap-3">
                       <button
                         onClick={() => handleUpdate(item)}
@@ -103,12 +112,16 @@ function CategoryPage() {
                       </button>
                     </div>
                   </td>
+                 
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
+      </div>) : (
+        ""
+      )}
+      
     </div>
   );
 }

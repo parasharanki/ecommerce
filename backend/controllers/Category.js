@@ -2,8 +2,8 @@ import model from "../model/category.js";
 
 export async function addCategory(req, res) { 
   try {
-    const { name, slug, description } = req.body;
-    const category = await model.create({ name, slug, description });
+    const { name, slug, description, isActive } = req.body;
+    const category = await model.create({ name, slug, description, isActive });
     res.status(201).json(category);
   } catch (error) {
     res.status(400).json({ message: error.message });
@@ -37,10 +37,10 @@ export async function deleteCategory(req, res) {
     export async function updateCategory(req, res) {
       try {
         const { id } = req.params;
-        const { name, slug, description } = req.body;
+        const { name, slug, description , isActive} = req.body;
         const category = await model.findByIdAndUpdate(
           id,
-          { name, slug, description },
+          { name, slug, description, isActive },
           { new: true }
         );          
 

@@ -8,7 +8,7 @@ const categorySchema = new mongoose.Schema(
     name: { type: String, required: true, trim: true },
     slug: { type: String, required: true, trim: true },
     description: { type: String, required: true, trim: true },
-    isActive: { type: Boolean, default: true },
+    isActive: { type: Boolean},
     
   },
   {timestamps: true}
