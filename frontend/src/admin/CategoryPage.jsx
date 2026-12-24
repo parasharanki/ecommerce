@@ -26,7 +26,10 @@ function CategoryPage() {
     try {
       const response = await instance.delete("/category/deleteCategory", {
         data: { id },
-      });
+      }
+    
+    );
+    confirm()
 
       console.log(response.data.message);
 
@@ -36,6 +39,7 @@ function CategoryPage() {
       console.error("Error deleting category:", error);
     }
   };
+
 
  const handleUpdate = (item) => {
   navigate(`/admin/category/update/${item._id}`, {

@@ -18,6 +18,7 @@ import CategoryPage from "./admin/CategoryPage";
 import ProductPage from "./admin/ProductPage";
 import CouponPage from "./admin/CouponPage";
 import UpdateCategory from "./admin/UpdateCategory";
+import UpdateCoupon from "./admin/UpdateCoupon";
 
 const routes = createBrowserRouter([
   {
@@ -90,7 +91,11 @@ const routes = createBrowserRouter([
                   },
                   {
                     path: "add",
-                    element: <AddCategory />,
+                    element: <Coupon />,
+                  },
+                  {
+                    path: "update/:id",
+                    element: <UpdateCoupon />,
                   },
                 ],
               },
