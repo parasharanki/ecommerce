@@ -19,8 +19,7 @@ function LoginAdmin() {
     setError("");
     try {
       const res = await instance.post("/auth/login", data);
-      const fallback =
-        res.data.user.role === "admin" ? "/admin/homepage" : "/";
+      const fallback = res.data.user.role === "admin" ? "/admin" : "/";
       checkLoginStatus();
       navigate(location.state?.from || fallback, { replace: true });
     } catch (err) {
@@ -37,7 +36,7 @@ function LoginAdmin() {
         {error && <p role="alert">{error}</p>}
         <div className="form-group ">
           <label
-            class="block text-gray-700 text-sm font-bold mb-2"
+            className="block text-gray-700 text-sm font-bold mb-2"
             htmlFor="email"
           >
             Email
@@ -71,7 +70,7 @@ function LoginAdmin() {
         </div>
         <div className="flex gap-4 items-center justify-between">
           <button
-            class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
             type="submit"
           >
             Login

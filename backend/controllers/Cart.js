@@ -47,7 +47,7 @@ export const getCart = async (req, res) => {
     const cart = await Cart.findOne({ userId }).populate("products.productId");
 
     if (!cart) {
-      return res.status(404).json({
+      return res.status(400).json({
         success: false,
         message: "Cart is empty",
       });

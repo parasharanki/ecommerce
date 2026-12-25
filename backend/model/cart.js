@@ -1,7 +1,7 @@
 import { Schema, model } from "mongoose";
 import mongoose from "mongoose";
 
-const cartSchema = new mongoose.Schema({
+const cartSchema = new Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "auth",

@@ -8,6 +8,7 @@ import "dotenv/config";
 import cartRouter from "./routes/cart.js";
 import userRouter from "./routes/user.js";
 import couponRouter from "./routes/coupons.js";
+import categoryRouter from "./routes/category.js";
 
 const app = express();
 const PORT = process.env.PORT;
@@ -32,5 +33,6 @@ app.use("/api/product", productRouter);
 app.use("/api/cart", cartRouter);
 app.use("/api/user", userRouter);
 app.use("/api/coupon", couponRouter);
+app.use("/api/category", categoryRouter);
 
 app.listen(PORT, () => console.log("Server started at " + PORT));

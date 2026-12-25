@@ -5,8 +5,8 @@ import Footer from "../components/Footer";
 function First() {
   return (
     <>
-      <Header  />
-      <main className="main">
+      <Header />
+      <main className="main py-4 px-10">
         <Outlet />
       </main>
       <Footer />

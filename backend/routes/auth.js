@@ -6,7 +6,6 @@ import {
   register,
   userprofile,
   changePassword,
- 
 } from "../controllers/Auth.js";
 import { verifyToken } from "../middlewares/auth.js";
 import upload from "../middlewares/uploadMiddlewear.js";

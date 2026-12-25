@@ -10,14 +10,14 @@ const userSchema = new Schema({
     trim: true,
   },
   password: { type: String, required: true },
- description:{ type: String,},
- address:{
-    type:String,
- },
- image: {
+  description: { type: String },
+  address: {
+    type: String,
+  },
+  image: {
     type: String,
   },
 });
 
-const User = model("user",userSchema);
+const User = model("user", userSchema);
 export default User;

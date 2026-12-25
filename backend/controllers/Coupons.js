@@ -2,7 +2,9 @@ import coupons from "../model/coupons.js";
 
 export async function addCoupons(req, res) {
   try {
-    const { code, discount, startDate, expirationDate } = req.body;
+    const { code, discount, startDate, expirationDate, discountType ,isActive } =
+      req.body;
+      console.log(isActive , "isActive")
     const existingCoupon = await coupons.findOne({ code });
 
     if (existingCoupon) {
@@ -24,6 +26,7 @@ export async function addCoupons(req, res) {
       discount,
       startDate,
       expirationDate,
+      discountType,
       isActive,
     });
 
@@ -32,6 +35,18 @@ export async function addCoupons(req, res) {
       message: "Coupon created successfully",
       coupon,
     });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+}
+
+export async function fetchCoupons(req, res) {
+  try {
+    const response = await coupons.find({});
+    return res.json(response);
   } catch (error) {
     return res.status(500).json({
       success: false,

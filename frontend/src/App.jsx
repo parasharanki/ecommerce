@@ -10,7 +10,12 @@ import Cartpage from "./pages/Cartpage";
 import Auth from "./contexts/Auth";
 import UserProfile from "./pages/UserProfile";
 import AdminHome from "./admin/AdminHome";
-import Coupon from "./admin/Coupon";
+import Products from "./admin/Products";
+import Coupons from "./admin/Coupons";
+import Categories from "./admin/Categories";
+import Cart from "./contexts/Cart";
+import AddCategory from "./admin/AddCategory";
+import Addcoupons from "./admin/AddCoupons";
 
 const routes = createBrowserRouter([
   {
@@ -45,26 +50,57 @@ const routes = createBrowserRouter([
         path: "/userprofile",
         element: <UserProfile />,
       },
-     
+
       {
         element: <ProtectedRoute role="admin" />,
         children: [
           {
-            path: "/admin/product/add",
-            element: <AddProduct />,
-          },
-          {
-            path: "/admin/addCoupan",
-            element: <Coupon />,
-          },
-           {
-            path: "/admin/homepage",
+            path: "/admin",
             element: <AdminHome />,
+            children: [
+              {
+                path: "categories",
+                children: [
+                  {
+                    index: true,
+                    element: <Categories />,
+                  },
+                  {
+                    path: "add",
+                    element: <AddCategory />,
+                  },
+                ],
+              },
+              {
+                path: "products",
+                children: [
+                  {
+                    index: true,
+                    element: <Products />,
+                  },
+                  {
+                    path: "add",
+                    element: <AddProduct />,
+                  },
+                ],
+              },
+              {
+                path: "coupons",
+                  children: [
+                  {
+                    index: true,
+                    element: <Coupons />,
+                  },
+                  {
+                    path: "add",
+                    element: <Addcoupons />,
+                  },
+                ],
+              },
+            ],
           },
         ],
-
       },
-
     ],
   },
 ]);
@@ -72,7 +108,9 @@ const routes = createBrowserRouter([
 function App() {
   return (
     <Auth>
-      <RouterProvider router={routes} />
+      <Cart>
+        <RouterProvider router={routes} />
+      </Cart>
     </Auth>
   );
 }

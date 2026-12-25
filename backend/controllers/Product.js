@@ -1,8 +1,7 @@
 import Product from "../model/product.js";
 import path from "path";
-import {v2 as cloudinary} from "cloudinary";
+import { v2 as cloudinary } from "cloudinary";
 import dotenv from "dotenv";
-
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -10,20 +9,20 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
   secure: true,
 });
-console.log(process.env.CLOUDINARY_API_KEY)
+// console.log(process.env.CLOUDINARY_API_KEY);
 
 export async function addProduct(req, res) {
   try {
     const { name, slug, category, actualPrice, discountedPrice, description } =
       req.body;
     const image = req.file.filename;
-    
-    const publicId  = path.basename(
+
+    const publicId = path.basename(
       req.file.filename,
-      path.extname(req.file.filename)
-    )
- 
-    await cloudinary.uploader.upload(req.file.path, {
+      path.extname(req.file.filename),
+    );
+
+    const uploadedImage = await cloudinary.uploader.upload(req.file.path, {
       folder: "products",
       public_id: publicId,
       resource_type: "image",
@@ -37,11 +36,11 @@ export async function addProduct(req, res) {
       actualPrice,
       discountedPrice,
       description,
-      image,
-    },
+      image: uploadedImage.secure_url,
+    });
 
-  );
-  
+    await newProduct.save();
+
     return res
       .status(201)
       .json({ message: "Product Added", newProduct: newProduct.slug });
@@ -77,6 +76,20 @@ export async function fetchProduct(req, res) {
     return res.json(selectedProduct);
   } catch (error) {
     console.error("Error fetching product:", error);
+    return res.status(500).json({ message: "Internal server error" });
+  }
+}
+
+export async function deleteProduct(req, res) {
+  try {
+    const { slug } = req.params;
+    if (!slug) return res.status(400).json({ message: "Slug is required" });
+    const deletedProduct = await Product.findOneAndDelete({ slug });
+    if (!deletedProduct)
+      return res.status(400).json({ message: "Product could not be deleted" });
+    return res.status(200).json({ message: "Product Deleted" });
+  } catch (error) {
+    console.error("Error deleting product:", error.message);
     return res.status(500).json({ message: "Internal server error" });
   }
 }

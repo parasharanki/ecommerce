@@ -9,7 +9,6 @@ function Auth({ children }) {
 
   useEffect(() => {
     checkLoginStatus();
-   
   }, []);
 
   async function checkLoginStatus() {
@@ -44,7 +43,6 @@ function Auth({ children }) {
         isLoggedInRole,
         checkLoginStatus,
         handleLogout,
-    
       }}
     >
       {children}

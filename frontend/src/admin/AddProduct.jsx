@@ -1,9 +1,12 @@
 import { useState } from "react";
 import instance from "../axios";
-
+import { useEffect } from "react";
 
 function AddProduct() {
   const [message, setMessage] = useState("");
+  const [savedCategories, setSavedCategories] = useState([]);
+  const [newCategoryToggle, setNewCategoryToggle] = useState(false);
+
   const [data, setData] = useState({
     name: "",
     slug: "",
@@ -11,8 +14,20 @@ function AddProduct() {
     actualPrice: "",
     discountedPrice: "",
     description: "",
+    newCategory: "",
   });
   const [image, setImage] = useState(null);
+
+  useEffect(() => {
+    fetchCategories();
+  }, []);
+
+  async function fetchCategories() {
+    const response = await instance.get("/category/get", {
+      withCredentials: true,
+    });
+    setSavedCategories(response.data.categories);
+  }
 
   function handleImage(e) {
     setImage(e.target.files[0] || null);
@@ -20,6 +35,12 @@ function AddProduct() {
 
   function handleChange(e) {
     const { name, value } = e.target;
+    if (name === "category") {
+      if (value === "Add Category") {
+        console.log("hello");
+        setNewCategoryToggle(true);
+      }
+    }
     setData({ ...data, [name]: value });
   }
 
@@ -41,7 +62,6 @@ function AddProduct() {
         },
       });
 
-      console.log("Product added:", response.data);
       if (response.status === 201) {
         setMessage(response.data?.message || "Product added successfully!");
         console.log("Product added:", response.data);
@@ -49,7 +69,7 @@ function AddProduct() {
       setData({
         name: "",
         slug: "",
-        category: "",
+        category: "Select Category",
         actualPrice: "",
         discountedPrice: "",
         description: "",
@@ -91,15 +111,45 @@ function AddProduct() {
 
         <div>
           <label>Product Category</label>
-          <input
-            type="text"
+          <select
             name="category"
-            placeholder="Enter Product Category"
-            value={data.category}
-            onChange={handleChange}
             className="w-full border p-2 rounded"
-          />
+            id=""
+            defaultValue="Select Category"
+            onChange={handleChange}
+          >
+            <option value="">Select Category</option>
+            {savedCategories.length > 0
+              ? savedCategories.map((category) => (
+                  <option key={category._id} value={category.slug}>
+                    {category.name}
+                  </option>
+                ))
+              : ""}
+            <option
+              value="Add Category"
+              onClick={() => setNewCategoryToggle(true)}
+            >
+              Add a New Category
+            </option>
+          </select>
         </div>
+
+        {newCategoryToggle ? (
+          <div>
+            <input
+              type="text"
+              placeholder="Enter new category name"
+              className="w-full border p-2 rounded"
+              name="newCategory"
+              value={data.newCategory}
+              onChange={handleChange}
+              autoFocus
+            />
+          </div>
+        ) : (
+          ""
+        )}
 
         <div>
           <label>Actual Price</label>
