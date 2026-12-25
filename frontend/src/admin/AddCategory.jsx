@@ -1,35 +1,25 @@
 import { useState } from "react";
 import instance from "../axios";
 import { toast } from 'react-toastify';
-
+import { Form, Input, Button, Switch } from 'antd';
+import '../styles/categoryPage.css';
+import { useNavigate } from "react-router-dom";
 function AddCategory() {
-  const [data, setData] = useState({
-    name: "",
-    slug: "",
-    description: "",
-    isActive: false,
-  });
+const[form] = Form.useForm();
+
+  const navigate = useNavigate();
 
   // for the dropdown population
-  console.log("Data state:", data);
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setData({ ...data, [name]: value, isActive: name === "isActive" ? e.target.checked : data.isActive });
-  }
+ 
+async function onFinishFailed(errorInfo) {
 
-  async function handleSubmit(e) {
-    e.preventDefault();
-
+}
+  async function handleSubmit(values) {
     try {
-
-
       const response = await instance.post("/category/addCategory",
-        data
+        values
       );
-
-      console.log("Category added:", response.data);
       if (response.status === 201) {
-        console.log("Category added:", response.data);
         toast.success(response.data?.message || 'Category added successfully! ', {
           position: "top-right",
           autoClose: 5000,
@@ -40,12 +30,8 @@ function AddCategory() {
 
         });
       }
-      setData({
-        name: "",
-        slug: "",
-        description: "",
-        isActive: false,
-      });
+   
+      form.resetFields();
 
 
     } catch (error) {
@@ -54,69 +40,84 @@ function AddCategory() {
   }
 
   return (
-    <div className="max-w-xl mx-auto p-6 bg-white shadow rounded-lg">
-      <h2 className="text-2xl font-bold mb-6">Add New Category</h2>
+   
+<div className="min-h-screen bg-[#eeeeee] p-6 flex justify-center items-start">
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label>Category Name</label>
-          <input
+  <div className="w-full max-w-xl mx-auto p-8 bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.15)] border border-[#f0d36d]/40">
 
-            required
-            type="text"
-            name="name"
-            placeholder="Enter Category Name"
-            value={data.name}
-            onChange={handleChange}
-            className="w-full border p-2 rounded"
-          />
-        </div>
+    <div className="mb-8 border-b border-[#eeeeee] pb-3">
+      <div className="flex justify-between items-center">
+      <h2 className="text-2xl font-bold text-[#222222] mt-2">
+        Add New Category
+      </h2>
+       <Button   type="link" className="text-l !text-[#c9a227] mt-1" onClick={() =>  navigate('/admin/category')}>
+        Back to Category List
+      </Button>
+      </div>
 
-        <div>
-          <label>Category Slug</label>
-          <input
-            required
-            type="text"
-            name="slug"
-            placeholder="Enter Category Slug"
-            value={data.slug}
-            onChange={handleChange}
-            className="w-full border p-2 rounded"
-          />
-        </div>
+      <p className="text-sm text-gray-500 mt-2">
+        Create and manage your product categories.
+      </p>
+    </div>
 
-        <div>
-          <label>Description</label>
-          <textarea
-            required
-            name="description"
-            placeholder="Enter Category Description"
-            value={data.description}
-            onChange={handleChange}
-            className="w-full border p-2 rounded"
-            rows="4"
-          />
-        </div>
-        <div>
-          <label>Is Active</label>
-          <input
-            type="checkbox"
-            name="isActive"
-            checked={data.isActive}
-            onChange={handleChange}
-            className="w-full border p-2 rounded"
-          />
-        </div>
+    <Form
+      name="basic"
+      layout="vertical"
+      onFinish={handleSubmit}
+      onFinishFailed={onFinishFailed}
+      autoComplete="off"
+    >
+      <Form.Item
+        label="Category Name"
+        name="name"
+        rules={[{ required: true, message: 'Please Enter Category Name!' }]}
+      >
+        <Input placeholder="Enter category name" size="large" />
+      </Form.Item>
 
-        <button
-          type="submit"
-          className="bg-blue-600 text-white px-6 py-2 rounded"
+      <Form.Item
+        label="Category Slug"
+        name="slug"
+        rules={[{ required: true, message: 'Please input your slug!' }]}
+      >
+        <Input placeholder="Enter category slug" size="large" />
+      </Form.Item>
+
+      <Form.Item
+        label="Description"
+        name="description"
+        rules={[{ required: true, message: 'Please input your description!' }]}
+      >
+        <Input.TextArea
+          placeholder="Enter category description"
+          rows={4}
+        />
+      </Form.Item>
+
+      <Form.Item
+        label="Is Active"
+        name="isActive"
+        valuePropName="checked"
+      >
+        <Switch/>
+      </Form.Item>
+
+      <Form.Item className="mb-0">
+        <Button
+          type="primary"
+          htmlType="submit"
+          size="large"
+          block
+          className="!bg-[#f0d36d] !text-[#222222] !font-bold !border-none hover:!bg-[#c9a227]"
         >
           Add Category
-        </button>
-      </form>
-     
-    </div>
+        </Button>
+      </Form.Item>
+
+    </Form>
+  </div>
+</div>
+
   );
 }
 

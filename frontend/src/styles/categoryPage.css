@@ -1,0 +1,75 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.active {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.inactive {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.category-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ccc;  
+}
+
+.category-table-header {
+  background-color: #f1e0a3;
+  color: #333;
+  font-weight: bold;
+}
+
+
+
+/* Form Labels */
+.ant-form-item-label > label {
+  color: #222222 !important;
+  font-weight: 600;
+}
+
+/* Input Fields */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-outlined,
+.ant-input-textarea textarea {
+  border-radius: 8px !important;
+  border: 1px solid #dddddd !important;
+  background: #ffffff !important;
+  padding: 10px 12px;
+}
+
+/* Input Focus */
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper-focused {
+  border-color: #c9a227 !important;
+  box-shadow: 0 0 0 2px rgba(240, 211, 109, 0.25) !important;
+}
+
+/* Switch */
+.ant-switch-checked {
+  background: #c9a227 !important;
+}
+
+/* Button */
+.ant-btn-primary {
+  background: #f0d36d !important;
+  color: #222222 !important;
+  border: none !important;
+  font-weight: 600;
+}
+
+.ant-btn-primary:hover {
+  background: #c9a227 !important;
+  color: #ffffff !important;
+}
