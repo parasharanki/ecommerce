@@ -2,6 +2,8 @@ import { Outlet } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import instance from "../axios";
+import { CiEdit } from "react-icons/ci";
+import { MdOutlineDelete } from "react-icons/md";
 
 function CouponPage() {
   const navigate = useNavigate();
@@ -106,14 +108,14 @@ function CouponPage() {
                         onClick={() => handleUpdate(item)}
                         className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
                       >
-                        Update
+                       <CiEdit />
                       </button>
 
                       <button
                         onClick={() => handleDelete(item._id)}
                         className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
                       >
-                        Delete
+                       <MdOutlineDelete />
                       </button>
                     </div>
                   </td>
