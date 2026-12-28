@@ -1,102 +1,119 @@
+
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/Auth";
-import { IoLogOutOutline } from "react-icons/io5";
-import { useCart } from '../contexts/Cart';
-import { FaCartArrowDown } from "react-icons/fa6";
+import { useCart } from "../contexts/Cart";
+
+import { IoLogOutOutline, IoMenu, IoClose } from "react-icons/io5";
+import { FaCartShopping } from "react-icons/fa6";
+
+import "../styles/Header.css";
+
 function Header() {
   const {
     handleLogout,
     isLoggedIn,
     isLoggedInRole,
-    isloginRoleIsAdmin,
-   
   } = useAuth();
- const { cart } = useCart();
+
+  const { cart } = useCart();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  function logout() {
+    handleLogout();
+    closeMenu();
+  }
+
   return (
-    <header className="flex flex-row items-center justify-between gap-6 bg-teal-100 w-full p-4">
-      <h1>
-        <Link to="/">Ecommerce</Link>
-      </h1>
-      <ul className="flex flex-row gap-6 ">
-        <li>
-          <Link to="/about">About</Link>
-        </li>
-        <li>
-          <Link to="/cart">
-          <div className="flex items-center gap-2">
-              <FaCartArrowDown />
-             {cart > 0 && (
-  <span>
-    {cart}
-  </span>
-)}
+    <header className="main-header">
 
-          </div>
-          
-          </Link>
-        </li>
+      {/* Logo */}
+      <div className="header-logo">
+        <Link to="/" onClick={closeMenu}>
+          <span>ECOMMERCE</span> STORE
+        </Link>
+      </div>
 
-        {/* {isLoggedIn ? (
+      {/* Mobile Menu Icon */}
+      <button
+        className="mobile-menu-btn"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle navigation menu"
+      >
+        {menuOpen ? <IoClose /> : <IoMenu />}
+      </button>
 
-          isLoggedInRole === "user" ? (
+      {/* Navigation */}
+      <nav className={`header-nav ${menuOpen ? "active" : ""}`}>
+
+        <ul className="header-nav-list">
+
+          <li>
+            <Link to="/" onClick={closeMenu}>Home</Link>
+          </li>
+
+          <li>
+            <Link to="/about" onClick={closeMenu}>About</Link>
+          </li>
+
+          <li>
+            <Link to="/cart" onClick={closeMenu} className="header-cart">
+              <FaCartShopping />
+
+              {cart > 0 && (
+                <span className="cart-count">{cart}</span>
+              )}
+            </Link>
+          </li>
+
+          {/* Logged In User */}
+          {isLoggedIn ? (
             <>
-            <li>
-            <Link onClick={handleLogout}>Logout</Link>
-          </li>
-           <li>
-            <Link onClick={handleLogout}>Logout</Link>
-          </li>
+              {isLoggedInRole === "user" && (
+                <li>
+                  <Link to="/userprofile" onClick={closeMenu}>
+                    My Account
+                  </Link>
+                </li>
+              )}
+
+              {isLoggedInRole === "admin" && (
+                <>
+                  <li>
+                    <Link to="/addproduct" onClick={closeMenu}>
+                      Add Product
+                    </Link>
+                  </li>
+
+                  <li>
+                    <Link to="/admin/addcategory" onClick={closeMenu}>
+                      Add Category
+                    </Link>
+                  </li>
+                </>
+              )}
+
+              <li>
+                <button className="header-logout" onClick={logout}>
+                  Logout
+                  <IoLogOutOutline />
+                </button>
+              </li>
             </>
-         
-        ) : isLoggedInRole === "admin" ? (
-          <li>
-            <Link to="/login">Login</Link>
-          </li>
-        )}
-        {isLoggedInRole && (
-          <li>
-            <Link to="/userprofile">UserProfile</Link>
-          </li>
-        )}
-        {isloginRoleIsAdmin && (
-          <li>
-            <Link to="/addproduct">AddProduct</Link>
-          </li>
-        )} */}
-        {isLoggedIn ? (
-  isLoggedInRole === "user" ? (
-    <>
-      <li>
-        <div className="flex items-center gap-2">
-        <button onClick={handleLogout}>Logout
-          
-        </button>
-         <IoLogOutOutline />
-        </div>
-      </li>
-      <li>
-        <Link to="/userprofile">UserProfile</Link>
-      </li>
-    </>
-  ) : isLoggedInRole === "admin" ? (
-    <>
-      <li>
-        <button onClick={handleLogout}>Logout</button>
-      </li>
-      <li>
-        <Link to="/addproduct">AddProduct</Link>
-      </li>
-       <li>
-        <Link to="/admin/addcategory">AddCategory</Link>
-      </li>
-    </>
-  ) : null
-) : (
-  <li>
-    <Link to="/login">Login</Link>
-  </li>
-)}
-      </ul>
+          ) : (
+            <li>
+              <Link to="/login" className="header-login" onClick={closeMenu}>
+                Login
+              </Link>
+            </li>
+          )}
+
+        </ul>
+      </nav>
     </header>
   );
 }
