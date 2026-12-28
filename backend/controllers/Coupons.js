@@ -2,7 +2,7 @@ import coupons from "../model/coupons.js";
 
 export async function addCoupons(req, res) {
   try {
-    const { code, discount, startDate, expirationDate } = req.body;
+    const { code, discount, startDate, expirationDate, isActive } = req.body;
     const existingCoupon = await coupons.findOne({ code });
 
     if (existingCoupon) {
@@ -20,7 +20,7 @@ export async function addCoupons(req, res) {
     }
 
     const coupon = await coupons.create({
-      code: code.trim().toUpperCase(),
+      code,
       discount,
       startDate,
       expirationDate,
@@ -39,3 +39,48 @@ export async function addCoupons(req, res) {
     });
   }
 }
+
+export async function deleteCoupon(req, res) {
+  try {
+    const { id } = req.body;
+    const couponToDelete = await coupons.findByIdAndDelete(id);
+    console.log( couponToDelete )
+    if (! couponToDelete ) {
+      return res.status(404).json({ message: "coupon not found" });
+    }
+    res.status(200).json({ message: "coupon deleted successfully" });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+}
+export async function getCoupons(req, res) {
+  try {
+    const allCoupons = await coupons.find();
+
+    res.status(200).json({
+      success: true,
+      coupons: allCoupons,
+    });
+
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+}
+export async function updateCoupon(req, res) {
+      try {
+        const { id } = req.params;
+        const { code, discount, startDate, expirationDate, isActive } = req.body;
+        const couponToUpdate = await coupons.findByIdAndUpdate(
+          id,
+          {code, discount, startDate, expirationDate, isActive},
+          { new: true }
+        );          
+
+        if (!couponToUpdate) {
+          return res.status(404).json({ message: "Coupon  not found" });
+        }
+        res.status(200).json(coupons);
+      } catch (error) {
+        res.status(400).json({ message: error.message });
+      }
+    }

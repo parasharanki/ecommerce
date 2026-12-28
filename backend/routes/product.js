@@ -3,6 +3,8 @@ import {
   addProduct,
   fetchProducts,
   fetchProduct,
+  deleteProduct,
+  updateProduct
 } from "../controllers/Product.js";
 import { verifyToken, isAdmin } from "../middlewares/auth.js";
 import upload from "../middlewares/uploadMiddlewear.js";
@@ -18,6 +20,9 @@ productRouter.post(
   addProduct,
 );
 productRouter.get("/all", fetchProducts);
+
 productRouter.get("/:id", fetchProduct);
+productRouter.delete("/delete",deleteProduct);
+productRouter.put("/update/:id",updateProduct)
 
 export default productRouter;

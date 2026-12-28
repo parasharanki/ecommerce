@@ -1,8 +1,7 @@
 import Product from "../model/product.js";
 import path from "path";
-import {v2 as cloudinary} from "cloudinary";
+import { v2 as cloudinary } from "cloudinary";
 import dotenv from "dotenv";
-
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -10,19 +9,19 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
   secure: true,
 });
-console.log(process.env.CLOUDINARY_API_KEY)
+console.log(process.env.CLOUDINARY_API_KEY);
 
 export async function addProduct(req, res) {
   try {
     const { name, slug, category, actualPrice, discountedPrice, description } =
       req.body;
     const image = req.file.filename;
-    
-    const publicId  = path.basename(
+
+    const publicId = path.basename(
       req.file.filename,
-      path.extname(req.file.filename)
-    )
- 
+      path.extname(req.file.filename),
+    );
+
     const uploadedImage = await cloudinary.uploader.upload(req.file.path, {
       folder: "products",
       public_id: publicId,
@@ -38,11 +37,9 @@ export async function addProduct(req, res) {
       discountedPrice,
       description,
       image: uploadedImage.secure_url,
-    },
+    });
+    await newProduct.save();
 
-  );
-   await newProduct.save();
-  
     return res
       .status(201)
       .json({ message: "Product Added", newProduct: newProduct.slug });
@@ -79,5 +76,49 @@ export async function fetchProduct(req, res) {
   } catch (error) {
     console.error("Error fetching product:", error);
     return res.status(500).json({ message: "Internal server error" });
+  }
+}
+export async function deleteProduct(req, res) {
+  try {
+    const { id } = req.body;
+    const productToDelete = await Product.findByIdAndDelete(id);
+    console.log(productToDelete);
+    if (!productToDelete) {
+      return res.status(404).json({ message: "coupon not found" });
+    }
+    res.status(200).json({ message: "coupon deleted successfully" });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+}
+export async function updateProduct(req, res) {
+  try {
+    const { id } = req.params;
+    const { name, slug, category, actualPrice, discountedPrice, description } =
+      req.body;
+    const updateData = {
+      name,
+      slug,
+      category,
+      actualPrice,
+      discountedPrice,
+      description,
+    };
+
+    if (req.file) {
+      updateData.image = req.file.path;
+    }
+    const productToUpdate = await Product.findByIdAndUpdate(
+      id,
+     updateData,
+      { new: true },
+    );
+
+    if (!productToUpdate) {
+      return res.status(404).json({ message: "Product  not found" });
+    }
+    res.status(200).json(productToUpdate);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
   }
 }

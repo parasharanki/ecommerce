@@ -8,25 +8,25 @@ export default function AdminHome() {
   return (
     <>
       <div>
-        <div className="flex p-4  gap-4 items-center justify-between">
+        <div className="flex p-4   items-center justify-between">
           <button
             onClick={() => navigate("/admin/category")}
             className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
           >
-            Go to Category Page
+            Category Page
           </button>
           <button
             onClick={() => navigate("/admin/coupon")}
             className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
           >
-            Go to Coupon Page
+           Coupon Page
           </button>
 
           <button
             onClick={() => navigate("/admin/product")}
             className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
           >
-            Go to Add Product Page
+            AddProduct Page
           </button>
         </div>
       </div>

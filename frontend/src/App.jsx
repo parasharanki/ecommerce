@@ -19,6 +19,10 @@ import ProductPage from "./admin/ProductPage";
 import CouponPage from "./admin/CouponPage";
 import UpdateCategory from "./admin/UpdateCategory";
   import { ToastContainer } from 'react-toastify';
+import UpdateCoupon from "./admin/UpdateCoupon";
+import UpdateProduct from "./admin/UpdateProduct";
+import TrialSlug from "./admin/TrialSlug";
+
 const routes = createBrowserRouter([
   {
     path: "/",
@@ -90,7 +94,11 @@ const routes = createBrowserRouter([
                   },
                   {
                     path: "add",
-                    element: <AddCategory />,
+                    element: <Coupon />,
+                  },
+                  {
+                    path: "update/:id",
+                    element: <UpdateCoupon />,
                   },
                 ],
               },
@@ -104,6 +112,14 @@ const routes = createBrowserRouter([
                   {
                     path: "add",
                     element: <AddProduct />,
+                  },
+                   {
+                    path: "trial",
+                    element: <TrialSlug />,
+                  },
+                   {
+                    path: "update/:id",
+                    element: <UpdateProduct />,
                   },
                 ],
               },

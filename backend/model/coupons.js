@@ -7,4 +7,6 @@ const couponSchema = new Schema({
   expirationDate: { type: Date, required: true },
   isActive: { type: Boolean, default: true },
 });
-export default model("Coupon", couponSchema);
+
+const Coupon = model("Coupon", couponSchema);
+  export default Coupon;
