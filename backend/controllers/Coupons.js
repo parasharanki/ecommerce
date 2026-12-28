@@ -2,7 +2,7 @@ import coupons from "../model/coupons.js";
 
 export async function addCoupons(req, res) {
   try {
-    const { code, discount, startDate, expirationDate, isActive } = req.body;
+    const { code, discount, startDate, expirationDate,minOrderValue, maxDiscountAmount, isActive } = req.body;
     const existingCoupon = await coupons.findOne({ code });
 
     if (existingCoupon) {
@@ -24,6 +24,8 @@ export async function addCoupons(req, res) {
       discount,
       startDate,
       expirationDate,
+      minOrderValue,
+      maxDiscountAmount,
       isActive,
     });
 
@@ -69,10 +71,10 @@ export async function getCoupons(req, res) {
 export async function updateCoupon(req, res) {
       try {
         const { id } = req.params;
-        const { code, discount, startDate, expirationDate, isActive } = req.body;
+        const { code, discount, startDate, expirationDate,minOrderValue,maxDiscountAmount, isActive } = req.body;
         const couponToUpdate = await coupons.findByIdAndUpdate(
           id,
-          {code, discount, startDate, expirationDate, isActive},
+          {code, discount, startDate, expirationDate,minOrderValue,maxDiscountAmount, isActive},
           { new: true }
         );          
 

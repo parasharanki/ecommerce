@@ -47,10 +47,10 @@ function Coupon() {
     setError("");
     try {
       const payload = {
-      ...data,
-      discount: discountValue,
-      discountType: discountType,
-    };
+        ...data,
+        discount: discountValue,
+        discountType: discountType,
+      };
 
       const res = await instance.post("/coupon/add", payload);
       console.log(res.data);
@@ -83,6 +83,40 @@ function Coupon() {
             required
           />
         </div>
+        <div className="form-group ">
+          <label
+            class="block text-gray-700 text-sm font-bold mb-2"
+            htmlFor="couponCode"
+          >
+            Min Order Value
+          </label>
+          <input
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            type="number"
+            name="minOrderValue"
+            id="minOrderValue"
+            value={data.minOrderValue}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div className="form-group ">
+          <label
+            class="block text-gray-700 text-sm font-bold mb-2"
+            htmlFor="couponCode"
+          >
+            Maximum Discount Amount
+          </label>
+          <input
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            type="number"
+            name="maxDiscountAmount"
+            id="maxDiscountAmount"
+            value={data.maxDiscountAmount}
+            onChange={handleChange}
+            required
+          />
+        </div>
         <div className="pb-4 form-group">
           <label
             className="block text-gray-700 text-sm font-bold mb-2"
@@ -99,16 +133,18 @@ function Coupon() {
             onChange={handleChange}
             required
           /> */}
-           <input
-               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-          type="number"
-          min="0"
-          max={discountType === 'percentage' ? '100' : basePrice}
-          placeholder={discountType === 'inr' ? 'Enter amount in ₹' : 'Enter %'}
-          value={discountValue}
-          onChange={handleDiscountChange}
-          style={{ flex: 1, padding: '8px' }}
-        />
+          <input
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            type="number"
+            min="0"
+            max={discountType === "percentage" ? "100" : basePrice}
+            placeholder={
+              discountType === "inr" ? "Enter amount in ₹" : "Enter %"
+            }
+            value={discountValue}
+            onChange={handleDiscountChange}
+            style={{ flex: 1, padding: "8px" }}
+          />
           <select
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={data.discountType}

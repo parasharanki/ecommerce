@@ -13,7 +13,8 @@ function AddProduct() {
   });
   const [image, setImage] = useState(null);
   // for the dropdown population
-
+  const [showNewCategory, setShowNewCategory] = useState(false);
+  const [newCategory, setNewCategory] = useState("");
   const [categories, setCategories] = useState([]);
   const [selectedValue, setSelectedValue] = useState("");
   const [loading, setLoading] = useState(true);
@@ -44,15 +45,33 @@ function AddProduct() {
 
   function handleChange(e) {
     const { name, value } = e.target;
-    setData({ ...data, [name]: value });
-  }
 
+    if (name === "name") {
+      const slug = value
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9-]/g, "");
+
+      setData({
+        ...data,
+        name: value,
+        slug: slug,
+      });
+    } else {
+      setData({ ...data, [name]: value });
+    }
+  }
   async function handleSubmit(e) {
     e.preventDefault();
 
     try {
       const formData = new FormData();
-      Object.entries(data).forEach(([key, value]) => {
+      const finalCategory = showNewCategory ? newCategory : data.category;
+      Object.entries({
+        ...data,
+        category: finalCategory,
+      }).forEach(([key, value]) => {
         formData.append(key, value);
       });
       if (image) {
@@ -115,26 +134,46 @@ function AddProduct() {
 
         <div>
           <label>Product Category</label>
-          <div>
-            <select
-              value={data.category}
-           
-               className="w-full border p-2 rounded"
-               name="category"
-              onChange={handleChange}
-            >
-               
-              <option value="">Select Category</option>
 
-              {categories.map((item) => (
-                <option key={item._id} value={item.name}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-          </div>
+          <select
+            value={showNewCategory ? "new" : data.category}
+            className="w-full border p-2 rounded"
+            name="category"
+            onChange={(e) => {
+              if (e.target.value === "new") {
+                setShowNewCategory(true);
+                setData({ ...data, category: "" });
+              } else {
+                setShowNewCategory(false);
+                setData({ ...data, category: e.target.value });
+              }
+            }}
+          >
+            <option value="">Select Category</option>
+
+            {categories.map((item) => (
+              <option key={item._id} value={item.name}>
+                {item.name}
+              </option>
+            ))}
+
+            <option value="new">Add New Category</option>
+          </select>
+
+          {showNewCategory && (
+            <div className="mt-3">
+              <label>New Category</label>
+
+              <input
+                type="text"
+                placeholder="Enter new category"
+                value={newCategory}
+                onChange={(e) => setNewCategory(e.target.value)}
+                className="w-full border p-2 rounded"
+              />
+            </div>
+          )}
         </div>
-
         <div>
           <label>Actual Price</label>
           <input
