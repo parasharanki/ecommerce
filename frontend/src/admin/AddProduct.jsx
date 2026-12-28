@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import instance from "../axios";
+import { useNavigate } from "react-router-dom";
 
 function AddProduct() {
   const [message, setMessage] = useState("");
@@ -13,63 +14,132 @@ function AddProduct() {
   });
   const [image, setImage] = useState(null);
   // for the dropdown population
+  const navigate = useNavigate();
 
   const [categories, setCategories] = useState([]);
-  const [selectedValue, setSelectedValue] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [showInput, setShowInput] = useState(false);
+  const [newCategory, setNewCategory] = useState("");
+  const [isSlugEdited, setIsSlugEdited] = useState(false);
 
-  useEffect(() => {
-    const fetchCategories = async () => {
+
+   const fetchCategories = async () => {
       try {
         const response = await instance.get("/category/getCategory");
         if (response.data.status === 400) {
           throw new Error("Failed to fetch data");
         }
-        const data = await response.data;
 
         setCategories(response.data);
-        console.log("Category name:", data.name);
       } finally {
-        setLoading(false);
+        
       }
     };
-
+  useEffect(() => {
     fetchCategories();
   }, []);
 
   function handleImage(e) {
     setImage(e.target.files[0] || null);
   }
+  
+  const createProductSlug = (name) => {
+    return name 
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, "-")
+      .replace(/[^a-z0-9-]/g, "")
+      .replace(/-+/g, "-");
+  };
 
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setData({ ...data, [name]: value });
+
+
+ function handleChange(e) {
+  const { name, value } = e.target;
+
+  if (value === "create-new") {
+    setShowInput(true);
+
+    setData((prev) => ({
+      ...prev,
+      category: "",
+    }));
+
+    return;
   }
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  if (name === "name") {
+    setData((prev) => ({
+      ...prev,
+      name: value,
+      slug: isSlugEdited
+        ? prev.slug
+        : createProductSlug(value),
+    }));
+  } 
+  else if (name === "slug") {
+    setIsSlugEdited(true);
 
-    try {
-      const formData = new FormData();
-      Object.entries(data).forEach(([key, value]) => {
-        formData.append(key, value);
-      });
+    setData((prev) => ({
+      ...prev,
+      slug: value,
+    }));
+  } 
+  else {
+    setData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  }
+}
+
+
+  async function handleSubmit(e) {
+  e.preventDefault();
+
+  try {
+    let categoryName = data.category;
+
+    // Step 1: Create category if new category is entered
+    if (showInput && newCategory.trim()) {
+
+      const categoryData = {
+        name: newCategory,
+        slug: createSlug(newCategory),
+        description: "",
+      };
+
+    await instance.post(
+        "/category/addCategory",
+        categoryData
+      );
+
+   
+    }
+
+    const formData = new FormData();
+    Object.entries({
+      ...data,
+      category: newCategory,
+    }).forEach(([key, value]) => {
+      formData.append(key, value);
+    });
       if (image) {
         formData.append("image", image);
       }
-
-      const response = await instance.post("/product/add", formData, {
+    // Step 3: Add product
+    const response = await instance.post(
+      "/product/add",
+      formData,
+      {
         headers: {
           "Content-Type": "multipart/form-data",
         },
-      });
-
-      console.log("Product added:", response.data);
-      if (response.status === 201) {
-        setMessage(response.data?.message || "Product added successfully!");
-        console.log("Product added:", response.data);
       }
+    );
+
+    if (response.status === 201) {
+      setMessage("Product added successfully!");
+
       setData({
         name: "",
         slug: "",
@@ -79,11 +149,29 @@ function AddProduct() {
         description: "",
         image: "",
       });
-    } catch (error) {
-      console.log("Error:", error.response?.data || error.message);
-    }
-  }
 
+      setNewCategory("");
+      setShowInput(false);
+      setImage(null);
+      navigate("/admin/product"); 
+
+    }
+
+  } catch (error) {
+    console.log("Error:", error.response?.data || error.message);
+  }
+}
+
+  const createSlug = () => {
+    return newCategory
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, "-")
+      .replace(/[^a-z0-9-]/g, "")
+      .replace(/-+/g, "-");
+  };
+
+ 
   return (
     <div className="max-w-xl mx-auto p-6 bg-white shadow rounded-lg">
       <h2 className="text-2xl font-bold mb-6">Add New Product</h2>
@@ -131,10 +219,24 @@ function AddProduct() {
                   {item.name}
                 </option>
               ))}
+              <option name="create_new" value="create-new">Add New Category</option>
             </select>
           </div>
         </div>
 
+{showInput && (
+          <div>
+            <label>New Category</label>
+            <input
+              type="text"
+              name="category"
+              placeholder="Enter New Category"
+              value={newCategory}
+              onChange={(e) => setNewCategory(e.target.value)}
+              className="w-full border p-2 rounded"
+            />
+          </div>
+        )}
         <div>
           <label>Actual Price</label>
           <input
