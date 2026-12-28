@@ -20,6 +20,7 @@ import CouponPage from "./admin/CouponPage";
 import UpdateCategory from "./admin/UpdateCategory";
 import UpdateCoupon from "./admin/UpdateCoupon";
 import UpdateProduct from "./admin/UpdateProduct";
+import TrialSlug from "./admin/TrialSlug";
 
 const routes = createBrowserRouter([
   {
@@ -110,6 +111,10 @@ const routes = createBrowserRouter([
                   {
                     path: "add",
                     element: <AddProduct />,
+                  },
+                   {
+                    path: "trial",
+                    element: <TrialSlug />,
                   },
                    {
                     path: "update/:id",
