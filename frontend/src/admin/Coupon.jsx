@@ -39,8 +39,10 @@ function Coupon() {
   };
 
   function handleChange(e) {
+    
     setData({ ...data, [e.target.name]: e.target.value });
   }
+ 
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -50,6 +52,7 @@ function Coupon() {
       ...data,
       discount: discountValue,
       discountType: discountType,
+      
     };
 
       const res = await instance.post("/coupon/add", payload);
@@ -109,6 +112,7 @@ function Coupon() {
           onChange={handleDiscountChange}
           style={{ flex: 1, padding: '8px' }}
         />
+
           <select
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={data.discountType}
@@ -118,6 +122,46 @@ function Coupon() {
             <option value="percentage">% (Percentage)</option>
             <option value="inr">₹ (INR)</option>
           </select>
+ <label
+            className="block text-gray-700 text-sm font-bold mb-2"
+            htmlFor="discount"
+          >
+            Min Order Value
+          </label>
+
+           <input
+               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+          type="number"
+          min="0"
+          name="minOrderValue"
+          id="minOrderValue"
+            value={data.minOrderValue}
+            onChange={handleChange}
+          style={{ flex: 1, padding: '8px' }}
+        />
+ <label
+            className="block text-gray-700 text-sm font-bold mb-2"
+            htmlFor="discount"
+          >
+            Max discount Value
+          </label>
+
+
+  <input
+               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+          type="number"
+          min="0"
+          name="MaxDiscountValue"
+          id="MaxDiscountValue"
+          onChange={handleChange}
+            value={data.MaxDiscountValue}
+          // max={discountType === 'percentage' ? '100' : basePrice}
+          // placeholder={discountType === 'inr' ? 'Enter amount in ₹' : 'Enter %'}
+          // value={discountValue}
+          // onChange={handleDiscountChange}
+          style={{ flex: 1, padding: '8px' }}
+        />
+      
         </div>
         <div className="pb-4 form-group">
           <label

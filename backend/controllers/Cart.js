@@ -46,17 +46,26 @@ export const getCart = async (req, res) => {
 
     const cart = await Cart.findOne({ userId }).populate("products.productId");
 
+
     if (!cart) {
       return res.status(400).json({
         success: false,
         message: "Cart is empty",
       });
     }
+       const totalAmount = cart.products.reduce(
+      (total, item) => {
+        return total +
+          item.productId.actualPrice * item.quantity;
+      },
+      0
+    );
 
     res.status(200).json({
       success: true,
       message: "Cart fetched successfully",
       cart,
+      totalAmount
     });
   } catch (error) {
     res.status(500).json({

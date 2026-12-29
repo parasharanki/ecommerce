@@ -29,6 +29,7 @@ async function onFinishFailed(errorInfo) {
           theme: "dark",
 
         });
+        navigate('/admin/category');
       }
    
       form.resetFields();
@@ -66,14 +67,25 @@ async function onFinishFailed(errorInfo) {
       onFinish={handleSubmit}
       onFinishFailed={onFinishFailed}
       autoComplete="off"
+      form={form}
     >
       <Form.Item
         label="Category Name"
         name="name"
         rules={[{ required: true, message: 'Please Enter Category Name!' }]}
+        
       >
-        <Input placeholder="Enter category name" size="large" />
-      </Form.Item>
+        <Input placeholder="Enter category name" size="large"   onChange={(e) => {
+      const slug = e.target.value
+      
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9-]/g, "");
+
+      form.setFieldsValue({ slug });
+    }} />
+      </Form.Item>  
 
       <Form.Item
         label="Category Slug"

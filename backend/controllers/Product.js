@@ -92,10 +92,13 @@ export async function deleteProduct(req, res) {
   }
 }
 export async function updateProduct(req, res) {
+  console.log("heello")
+  console.log(req , "req")
   try {
     const { id } = req.params;
     const { name, slug, category, actualPrice, discountedPrice, description } =
       req.body;
+
     const updateData = {
       name,
       slug,
