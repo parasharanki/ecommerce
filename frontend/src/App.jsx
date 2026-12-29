@@ -22,6 +22,7 @@ import UpdateCategory from "./admin/UpdateCategory";
 import UpdateCoupon from "./admin/UpdateCoupon";
 import UpdateProduct from "./admin/UpdateProduct";
 import TrialSlug from "./admin/TrialSlug";
+import Checkout from './pages/Checkout'
 
 const routes = createBrowserRouter([
   {
@@ -60,7 +61,10 @@ const routes = createBrowserRouter([
         path: "/about",
         element: <About />,
       },
-
+ {
+        path: "/Checkout",
+        element: < Checkout/>,
+      },
       {
         element: <ProtectedRoute role="admin" />,
         children: [

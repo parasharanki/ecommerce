@@ -67,23 +67,17 @@ const showModal = (id) => {
 
  const handleUpdate = async () => {
      const values = await form.validateFields();
-     console.log("values" , image)
-     const data = {
-      ...values,  category : values.category ? values.category : newCategory
-     }
-     const formData = new FormData();
-       Object.entries(data).forEach(([key, value]) => {
-    if (key !== "image" && value !== undefined && value !== null) {
-      formData.append(key, value);
-    }
-  });
+     console.log(values.image , "values.image")
+     console.log(image , "image")
+     console.log(perviewImage , "perviewimage")
 
-  // Append image only if a new image is selected
-  if (image) {
-    formData.append("image", image);
-  }
+       const data = {
+    ...values,
+    category: values.category || newCategory,
+    image:  values.image || perviewImage ,
+  };
 
- const response = await instance.put(`/product/update/${selectedUpdatedId}`, formData);
+ const response = await instance.put(`/product/update/${selectedUpdatedId}`, data);
       if (response.status === 200) {
        toast.success(response.data?.message || "product updated successfully!", {
           position: "top-right",
@@ -284,7 +278,7 @@ const showModal = (id) => {
 
 
        <Modal
-        title="Update Category"
+        title="Update Product"
         open={isModalOpenUpdate}
         onOk={handleUpdate}
         onCancel={handleCancelUpdate}
