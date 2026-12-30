@@ -65,10 +65,33 @@ const showModal = (id) => {
     setIsModalOpenUpdate(false);
   }
 
+
+   const createSlug = () => {
+    return newCategory
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, "-")
+      .replace(/[^a-z0-9-]/g, "")
+      .replace(/-+/g, "-");
+  };
+
  const handleUpdate = async () => {
      const values = await form.validateFields();
     //  console.log(values.image , "values.image")
     //  console.log(image , "image")
+      if (showInput && newCategory.trim()) {
+    
+          const categoryData = {
+            name: newCategory,
+            slug: createSlug(newCategory),
+            description: "",
+          };
+    
+        await instance.post(
+            "/category/addCategory",
+            categoryData
+          );
+        }
     const formData = new FormData();
 
   formData.append("name", values.name);
@@ -77,17 +100,13 @@ const showModal = (id) => {
   formData.append("description", values.description);
   formData.append("actualPrice", values.actualPrice);
   formData.append("discountedPrice", values.discountedPrice);
+
     if (image instanceof File) {
     formData.append("image", image);
+  }else{
+    formData.append("image", values.image)
   }
 
-  //      const data = {
-  //   ...values,
-  //   category: values.category || newCategory,
-  //   image:  image.name ,
-  // };
-
-  // console.log(data ,"data")
  const response = await instance.put(`/product/update/${selectedUpdatedId}`, formData);
       if (response.status === 200) {
        toast.success(response.data?.message || "product updated successfully!", {
@@ -131,6 +150,14 @@ const showModal = (id) => {
     setIsModalOpen(false);
     
   };
+ const createProductSlug = (name) => {
+    return name 
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, "-")
+      .replace(/[^a-z0-9-]/g, "")
+      .replace(/-+/g, "-");
+  };
 
     const handleValuesChange = (changedValues) => {
     if (changedValues.name !== undefined) {
@@ -139,21 +166,7 @@ const showModal = (id) => {
       });
     }
   };
-   const handleSubmit = async (values) => {
-    try {
- const response = await instance.put(`/product/update/${id}`, payload);
-
-      console.log("product updated:", response.data);
-      if (response.status === 200) {
-        setMessage(response.data?.message || "product updated successfully!");
-        console.log("product updated:", response.data);
-      }
-     
-
-    } catch (error) {
-      console.log(error);
-    }
-  };
+ 
   const columns = [
   {
     title: 'Name',
@@ -335,15 +348,15 @@ const showModal = (id) => {
       >
         <Input
           placeholder="Enter Product Slug"
-          onChange={(e) => {
-            form.setFieldsValue({
-              slug: e.target.value
-                .toLowerCase()
-                .trim()
-                .replace(/\s+/g, "-")
-                .replace(/[^a-z0-9-]/g, "")
-            });
-          }}
+          // onChange={(e) => {
+          //   form.setFieldsValue({
+          //     slug: e.target.value
+          //       .toLowerCase()
+          //       .trim()
+          //       .replace(/\s+/g, "-")
+          //       .replace(/[^a-z0-9-]/g, "")
+          //   });
+          // }}
         />
       </Form.Item>
 
