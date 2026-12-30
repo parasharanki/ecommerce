@@ -96,7 +96,7 @@ export async function updateProduct(req, res) {
   console.log(req , "req")
   try {
     const { id } = req.params;
-    const { name, slug, category, actualPrice, discountedPrice, description } =
+    const { name, slug, category, actualPrice, discountedPrice, description,image } =
       req.body;
 
     const updateData = {
@@ -106,10 +106,22 @@ export async function updateProduct(req, res) {
       actualPrice,
       discountedPrice,
       description,
+      image
     };
+    
+    const publicId = path.basename(
+      req.file.filename,
+      path.extname(req.file.filename),
+    );
 
+ const uploadedImage = await cloudinary.uploader.upload(req.file.path, {
+      folder: "products",
+      public_id: publicId,
+      resource_type: "image",
+      overwrite: false,
+    });
     if (req.file) {
-      updateData.image = req.file.path;
+      updateData.image = uploadedImage.secure_url;
     }
     const productToUpdate = await Product.findByIdAndUpdate(
       id,

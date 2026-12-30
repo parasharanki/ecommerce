@@ -23,6 +23,6 @@ productRouter.get("/all", fetchProducts);
 
 productRouter.get("/:id", fetchProduct);
 productRouter.delete("/delete",deleteProduct);
-productRouter.put("/update/:id",updateProduct)
+productRouter.put("/update/:id",  upload.single("image"),updateProduct)
 
 export default productRouter;
