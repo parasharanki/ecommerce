@@ -14,15 +14,29 @@ function UpdateCoupon() {
   });
   const { id } = useParams();
   const location = useLocation();
-  const coupon = location.state?.coupon;
-  console.log(id);
-  console.log(coupon);
+  const coupon = location.state?.coupons;
 
   function handleChange(e) {
     const { name, value } = e.target;
     setData({ ...data, [name]: value });
   }
 
+  useEffect(() => {
+  if (coupon) {
+    setData({
+      code: coupon.code || "",
+      discount: coupon.discount || "",
+      discountType: coupon.discountType || "percentage",
+      startDate: coupon.startDate?.split("T")[0] || "",
+      expirationDate: coupon.expirationDate?.split("T")[0] || "",
+      minOrderValue: coupon.minOrderValue || 0,
+      MaxDiscountValue: coupon.MaxDiscountValue || 0,
+    });
+
+    setDiscountValue(coupon.discount || "");
+    setDiscountType(coupon.discountType || "percentage");
+  }
+}, [coupon]);
   async function handleSubmit(e) {
     e.preventDefault();
     
@@ -53,7 +67,7 @@ function UpdateCoupon() {
   }
   const handleTypeChange = (newType) => {
     setDiscountType(newType);
-    setDiscountValue(""); // Reset value when switching types to avoid invalid numbers
+    setDiscountValue(""); 
   };
 
   const handleDiscountChange = (e) => {
@@ -128,7 +142,7 @@ function UpdateCoupon() {
           />
           <select
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-            value={data.discount}
+            value={discountType}
             onChange={(e) => handleTypeChange(e.target.value)}
             style={{ padding: "8px" }}
           >
@@ -148,7 +162,7 @@ function UpdateCoupon() {
             type="date"
             name="startDate"
             id="valid.from"
-            value={data.startDate}
+            value={ data.startDate}
             onChange={handleChange}
             required
           />
@@ -165,10 +179,46 @@ function UpdateCoupon() {
             type="date"
             name="expirationDate"
             id="valid.till"
-            value={data.expirationDate}
+            value = {data.expirationDate}
             onChange={handleChange}
             required
           />
+
+           <label
+            className="block text-gray-700 text-sm font-bold mb-2"
+            htmlFor="discount"
+          >
+            Min Order Value
+          </label>
+
+           <input
+               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+          type="number"
+          min="0"
+          name="minOrderValue"
+          id="minOrderValue"
+            value={data.minOrderValue}
+            onChange={handleChange}
+          style={{ flex: 1, padding: '8px' }}
+        />
+ <label
+            className="block text-gray-700 text-sm font-bold mb-2"
+            htmlFor="discount"
+          >
+            Max discount Value
+          </label>
+
+
+  <input
+               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+          type="number"
+          min="0"
+          name="MaxDiscountValue"
+          id="MaxDiscountValue"
+          onChange={handleChange}
+            value={data.MaxDiscountValue}
+          style={{ flex: 1, padding: '8px' }}
+        />
         </div>
         <div className="flex gap-4 items-center justify-between">
           <button
