@@ -7,7 +7,7 @@ function Coupon() {
   const [error, setError] = useState("");
   const [discountValue, setDiscountValue] = useState("");
   const [discountType, setDiscountType] = useState("percentage");
-
+const [message , setMessage] = useState()
   const handleTypeChange = (newType) => {
     setDiscountType(newType);
     setDiscountValue(""); // Reset value when switching types to avoid invalid numbers
@@ -47,6 +47,7 @@ function Coupon() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
+    
     try {
       const payload = {
       ...data,
@@ -56,7 +57,11 @@ function Coupon() {
     };
 
       const res = await instance.post("/coupon/add", payload);
-      console.log(res.data);
+      console.log(res.message);
+      setData("")
+      setDiscountType("");
+      setDiscountValue("");
+      setMessage(res.message)
     } catch (err) {
       setError(err.response?.data?.message || err.message);
     }
@@ -69,6 +74,7 @@ function Coupon() {
         onSubmit={handleSubmit}
       >
         {error && <p role="alert">{error}</p>}
+        {message && <p role="alert">{message}</p>}
         <div className="form-group ">
           <label
             class="block text-gray-700 text-sm font-bold mb-2"

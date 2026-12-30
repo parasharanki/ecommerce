@@ -55,7 +55,8 @@ setUserID(response.data.cart.userId)
 
   // Apply Coupon
   async function handleApplyCoupon() {
-    if (cart.length === 0) {
+    try {
+        if (cart.length === 0) {
       setCouponMessage("Your cart is empty");
       return;
     }
@@ -75,14 +76,17 @@ const data = {
         "/coupon/applyCoupon",
          data
       );
-      console.log(response.data.result.CouponDiscount)
+      console.log(response.message)
       console.log(response.data.result.totalAmount)
       setDiscountedPrice(response.data.result)
       
   }
+    } catch (error) {
+      setCouponMessage(error.response.data.message)
+    }
+  
 }
 
-console.log(discountedPrice , "dis")
 
   // Remove Coupon
   function removeCoupon() {

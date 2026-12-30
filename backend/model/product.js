@@ -21,6 +21,13 @@ const productSchema = new Schema({
   },
   discountedPrice: {
     type: Number,
+    validate: {
+      // Must use a regular `function` (not an arrow function) so `this` refers to the document
+      validator: function (value) {
+        return value < this.actualPrice;
+      },
+      message: 'Discount ({VALUE}) cant be greater than the actual price'
+    }
   },
   image: {
     type: String,

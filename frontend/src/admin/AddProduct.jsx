@@ -120,6 +120,9 @@ const [perviewImage, setPerviewImage] = useState(null);
         categoryData
       );
     }
+    if(values.discountedPrice < values.actualPrice){
+setMessage("discounted price can't be greater then actual price")
+    }
 
     const formData = new FormData();
      formData.append("name", values.name);
@@ -286,7 +289,7 @@ form.resetFields("")
           Add Product
         </button>
       </form> */}
-
+     {message && <p role="alert">{message}</p>}
  <Form
       form={form}
       layout="vertical"

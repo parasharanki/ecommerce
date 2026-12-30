@@ -95,11 +95,19 @@ export async function updateCoupon(req, res) {
     try {
      const {code, userId} = req.body
        const getCoupon = await coupons.findOne({code})
-       console.log(getCoupon);
+     console.log(new Date(getCoupon.startDate) < new Date() , "check")
+
+
+     if( new Date(getCoupon.startDate)   > new Date()) {
+      console.log("i am here")
+       return res.status(400).json({
+        success: false,
+        message: "Coupon is not vaild ",
+      });
+     }
 
        //check if coupon is expire or not 
         if (new Date(getCoupon.expirationDate) < new Date()) {
-          console.log("hello i am here")
       return res.status(400).json({
         success: false,
         message: "Coupon has expired",
