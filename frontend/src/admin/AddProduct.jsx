@@ -119,7 +119,7 @@ function AddProduct() {
     const formData = new FormData();
     Object.entries({
       ...data,
-      category: newCategory,
+      category: newCategory  ? newCategory : data.category,
     }).forEach(([key, value]) => {
       formData.append(key, value);
     });

@@ -67,17 +67,28 @@ const showModal = (id) => {
 
  const handleUpdate = async () => {
      const values = await form.validateFields();
-     console.log(values.image , "values.image")
-     console.log(image , "image")
-     console.log(perviewImage , "perviewimage")
+    //  console.log(values.image , "values.image")
+    //  console.log(image , "image")
+    const formData = new FormData();
 
-       const data = {
-    ...values,
-    category: values.category || newCategory,
-    image:  values.image || perviewImage ,
-  };
+  formData.append("name", values.name);
+  formData.append("slug", values.slug);
+  formData.append("category",  values.category || newCategory);
+  formData.append("description", values.description);
+  formData.append("actualPrice", values.actualPrice);
+  formData.append("discountedPrice", values.discountedPrice);
+    if (image instanceof File) {
+    formData.append("image", image);
+  }
 
- const response = await instance.put(`/product/update/${selectedUpdatedId}`, data);
+  //      const data = {
+  //   ...values,
+  //   category: values.category || newCategory,
+  //   image:  image.name ,
+  // };
+
+  // console.log(data ,"data")
+ const response = await instance.put(`/product/update/${selectedUpdatedId}`, formData);
       if (response.status === 200) {
        toast.success(response.data?.message || "product updated successfully!", {
           position: "top-right",
@@ -89,6 +100,7 @@ const showModal = (id) => {
        getProducts();
       }
 };
+
   function getProducts() {
     instance
       .get("/product/all")
@@ -427,29 +439,37 @@ const showModal = (id) => {
 
       {/* Image */}
       <Form.Item label="Product Image" name="image">
-        <Upload
-          beforeUpload={(file) => {
-         setPerviewImage(URL.createObjectURL(file))
-            setImage(file);
-            return false;
-          }}
-          maxCount={1}
-          accept="image/*"
-          onRemove={() => setImage(null)}
-        >
-          <Button >
-            Upload Image
-          </Button>
-        </Upload>
-        {perviewImage && (
-          <Image preview= {{perviewImage}} width={120}
-           src= {perviewImage}
+  <Upload
+    beforeUpload={(file) => {
+      {console.log(file , "fileeee")}
+      setImage(file);
+      setPerviewImage(URL.createObjectURL(file));
+      return false;
+    }}
+    maxCount={1}
+    accept="image/*"
+    onRemove={() => {
+      setImage(null);
+      setPerviewImage("");
+    }}
+  >
+    <Button>Upload Image</Button>
+  </Upload>
+
+  {perviewImage && (
+    <Image
+      src={perviewImage}
+      width={120}
       height={120}
-      
-      style={{ objectFit: "cover",  marginTop : '20px'}}/>
-        )}
-        
-      </Form.Item>
+      preview={true}
+      style={{
+        objectFit: "cover",
+        marginTop: "20px",
+        borderRadius: "8px"
+      }}
+    />
+  )}
+</Form.Item>
 
       {/* Submit */}
    
